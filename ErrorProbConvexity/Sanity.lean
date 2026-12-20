@@ -16,8 +16,10 @@ import Mathlib.Tactic.Positivity
 /-!
 # Sanity Checks, Hypothesis-Satisfiability Witnesses, and Negative Tests
 
-Verifies non-vacuity of every compared theorem's hypotheses, affirmative instances
-of the concrete equal-energy codes and definitions (`EqualEnergyCode`, `mlVoronoi`,
+Provides 2 hypothesis-satisfiability witnesses and 1 binder-inhabitation witness
+for the 3 parametrized lemmas, 3 existential conclusion-instantiation checks for
+the 3 closed existential theorems, affirmative evaluations of the concrete
+equal-energy codes and definitions (`EqualEnergyCode`, `mlVoronoi`,
 `awgnCapacity`, `codeRate`, `hammingDist`, `energyOneError`, `auxCode1`, `auxCode2`),
 and negative counterexamples showing why key hypotheses (`0 < N`, `hbdd`, convexity,
 strict Voronoi ties, equal energy) are genuinely load-bearing.
@@ -38,14 +40,14 @@ def antipodalCode : EqualEnergyCode 1 2 where
   energy i := by
     fin_cases i <;> simp [normSq]
 
-/-! ### Hypothesis-Satisfiability Witnesses -/
+/-! ### Hypothesis-Satisfiability, Binder-Inhabitation, and Existential Instantiation Checks -/
 
-/-- Binder-inhabitation witness for `convexOn_snr_rescaling_iff`. -/
+/-- Hypothesis-satisfiability witness for `convexOn_snr_rescaling_iff` (`0 < N`). -/
 theorem convexOn_snr_rescaling_iff_nonvacuous :
     ∃ (N : ℕ) (_ : 0 < N) (f : ℝ → ℝ), True :=
   ⟨2, by norm_num, fun _ => 0, trivial⟩
 
-/-- Binder-inhabitation witness for `serOf_antitoneOn_Ioi`. -/
+/-- Binder-inhabitation witness for `serOf_antitoneOn_Ioi` (no separate propositional hypotheses beyond an `EqualEnergyCode` instance). -/
 theorem serOf_antitoneOn_Ioi_nonvacuous :
     ∃ (N : ℕ) (M : ℕ) (C : EqualEnergyCode N M) (i : Fin M), True :=
   ⟨1, 2, antipodalCode, 0, trivial⟩
@@ -57,7 +59,7 @@ theorem antitoneOn_of_convexOn_bddAbove_nonvacuous :
       (_ : ∀ x ∈ Set.Ici a, f x ≤ B), True :=
   ⟨fun _ => 0, 1, 1, convexOn_const 0 (convex_Ici 1), fun _ _ => zero_le_one, trivial⟩
 
-/-- Hypothesis-satisfiability witness for `spherical_capacity_code_exists`. -/
+/-- Existential conclusion-instantiation check for the closed theorem `spherical_capacity_code_exists`. -/
 theorem spherical_capacity_code_exists_nonvacuous :
     ∃ (L : ℕ) (_ : 0 < L)
       (C : EqualEnergyCode L (2 ^ Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8)))),
@@ -67,7 +69,7 @@ theorem spherical_capacity_code_exists_nonvacuous :
   obtain ⟨C, hC⟩ := hSph L (le_max_left L₀ 1)
   exact ⟨L, lt_of_lt_of_le Nat.zero_lt_one (le_max_right L₀ 1), C, fun i => hC 1 le_rfl i, trivial⟩
 
-/-- Hypothesis-satisfiability witness for `refutation_avg_ser_and_ber_convexity`. -/
+/-- Existential conclusion-instantiation check for the closed theorem `refutation_avg_ser_and_ber_convexity`. -/
 theorem refutation_avg_ser_and_ber_convexity_nonvacuous :
     ∃ (N B : ℕ) (C : EqualEnergyCode N (2 ^ B)) (label : Fin (2 ^ B) ≃ (Fin B → Bool)),
       0 < N ∧ 0 < B ∧
@@ -76,7 +78,7 @@ theorem refutation_avg_ser_and_ber_convexity_nonvacuous :
   obtain ⟨N, B, C, label, hN, hB, _, _, _, _, hSER, hBER⟩ := refutation_avg_ser_and_ber_convexity
   exact ⟨N 0, B 0, C 0, label 0, hN 0, hB 0, hSER 0, hBER 0, trivial⟩
 
-/-- Hypothesis-satisfiability witness for `refutation_max_error_pep_convexity`. -/
+/-- Existential conclusion-instantiation check for the closed theorem `refutation_max_error_pep_convexity`. -/
 theorem refutation_max_error_pep_convexity_nonvacuous :
     ∃ (N B : ℕ) (C : EqualEnergyCode N (2 ^ B)) (i₀ j₀ : Fin (2 ^ B)),
       0 < N ∧ i₀ ≠ j₀ ∧

@@ -78,13 +78,13 @@ Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
 - `ErrorProbConvexity/Verify.lean`: `#print axioms` audit for 138 explicitly
   listed public theorems and lemmas (6 compared, 132 supporting; excluding
   `Sanity.lean` and unqueried internal helpers).
-- `ErrorProbConvexity/Sanity.lean`: 42 public sanity theorems (3
-  hypothesis-satisfiability witnesses for the 3 parametrized lemmas, 3
-  existential conclusion-instantiation checks for the 3 closed existential
-  theorems marked inapplicable for binder-witness coverage in `receipt.json`,
-  16 affirmative evaluations, 14 negative definition tests, 3 hypothesis-removal
-  counterexamples, and 3 model checks (tie exclusion, one-word code rate, and
-  zero-energy rejection)).
+- `ErrorProbConvexity/Sanity.lean`: 42 public sanity theorems (2
+  hypothesis-satisfiability witnesses and 1 binder-inhabitation witness for the
+  3 parametrized lemmas, 3 existential conclusion-instantiation checks for the
+  3 closed existential theorems marked inapplicable for binder-witness coverage
+  in `receipt.json`, 16 affirmative evaluations, 14 negative definition tests,
+  3 hypothesis-removal counterexamples, and 3 model checks (tie exclusion,
+  one-word code rate, and zero-energy rejection)).
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: Palomar submission files.
 
 ## Prior Work and Antecedents

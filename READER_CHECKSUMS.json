@@ -3,34 +3,141 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
+      "path": "ErrorProbConvexity/Sanity.lean",
+      "source_sha256": "e0c36ddeafea103223972d1d77bf0908387bbf55dcaa2f1e5aa13e5eda79001f",
+      "source_lines": 372,
+      "reader_sha256": "e0c36ddeafea103223972d1d77bf0908387bbf55dcaa2f1e5aa13e5eda79001f",
+      "reader_lines": 372,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6b2080f497c597c51a9f797bcafee8e38e1be31b32b16b4e702662d340d9731e",
+      "dossier_code_sha256": "d039e71584d155f9572b1eebf832a2564c88660ea8877529c6df32896cfe8d09",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ErrorProbConvexity/fidelity.json",
       "source_sha256": "824997aed8aff9eb07fba74262a3504095d5fc1a572d96f1f1e9aa8a36be5991",
       "source_lines": 341,
-      "reader_sha256": "a2e651bce2ce4fd4ad1087df645bcdf8cd2b7b488e5c075369a5df6b410ebcd2",
-      "reader_lines": 328,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "f92b23d5b5b120701441c2298ad24e17c5c766061416fdf737d5eaa3fbd6b725",
+      "reader_lines": 329,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ErrorProbConvexity/receipt.json",
-      "source_sha256": "9db1b59125c5afc3330d99f8acf771ff9bbd46cf4c54c813f6b93e4960691b3c",
-      "source_lines": 2428,
-      "reader_sha256": "9c49b45d9e418f64ddd1056db6703a4fd2cc15b533378ec8b8987ae73e9311e6",
+      "source_sha256": "506d7f7e4231409a99a84d0df5c7868d367961e976b9e5730080b55688fb8981",
+      "source_lines": 2438,
+      "reader_sha256": "0d130b71b5f76e1c121a5c7eb9ffab6c51074f6526865a01066acdf4b0c2b879",
       "reader_lines": 2222,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "9fff9f3b4bd8e44231310842448d7637699065e060ca834f3e6e3cce0a4235bc",
+      "source_sha256": "18b50f31517f41130da2a34467f42e48f6d8d00e6ae27606303aa29f43f8c4c8",
       "source_lines": 138,
-      "reader_sha256": "ddecbcbd071f2cab54f320c5be5b40608fab2aa01de62fae97fce9ba0201c5a5",
+      "reader_sha256": "a95517c17b447a50b86d019e3dd2cf674ad4ad5d8af60cf12685f203a46cbf4a",
       "reader_lines": 140,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b3923a90dc27f3dce9d94997953aa52c844faf5eae3e30c52eecd6773a5b68fe",
+      "source_sha256": "428c38d8bff71eefbd90ccede2be0ee4afc592a7192d6e592a8f4f883fafeca5",
       "source_lines": 163,
-      "reader_sha256": "aa8946a81a8c866175cac6fb3f86eb92110206594d6b8564d81861255c9b6545",
+      "reader_sha256": "af63a040a406505847c704ab1486c9fdf76214434eb1dfa2387811d55bdea46e",
       "reader_lines": 163,
       "summary": "standalone reader metadata export"
     },

@@ -260,7 +260,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ErrorProbConvexity/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "a6d9ef194532dfd6f483e295de8879fb90db16fefeb3e5201144b3587abc7ea3",
+  "sources_sha256": "f5a3759e7a80a951bba90206245062fe386140e9c7eb7a86979e6807db1230cc",
   "per_file_sha256": {
     "ErrorProbConvexity.lean": "da60797d1ffbfef91a70140bf0657b19b02b3444898b58306776ebd941903e33",
     "ErrorProbConvexity/Construction1.lean": "c4d9518c399c3781d9c290c712af101fb5a18c96f12c95953c07f5778f35b65e",
@@ -268,7 +268,7 @@
     "ErrorProbConvexity/Defs.lean": "c63f23de9d261f58f011a1c6dc875b064af44cc361646529ad6c3bdeaf8e2522",
     "ErrorProbConvexity/GaussianTools.lean": "cbe28e989b4534b04ecf63e126223c9bf2b64aef8b87f6afb54d9ddb2cbb5e23",
     "ErrorProbConvexity/ProductDecoding.lean": "22c0549fb3bd66b31108d4178133e844306ad8a301d8153a9731c4cdc7923c22",
-    "ErrorProbConvexity/Sanity.lean": "6b2080f497c597c51a9f797bcafee8e38e1be31b32b16b4e702662d340d9731e",
+    "ErrorProbConvexity/Sanity.lean": "e0c36ddeafea103223972d1d77bf0908387bbf55dcaa2f1e5aa13e5eda79001f",
     "ErrorProbConvexity/SphericalCode.lean": "5df54e1afb1a7c60a9893aac0b15239ab07d69a79af59c11fc34ed4f1159e666",
     "ErrorProbConvexity/Verify.lean": "082f0990353e800b9c0650a09ffc7c4a1941c3c8908b4dcf77018ad9873c34ae"
   },

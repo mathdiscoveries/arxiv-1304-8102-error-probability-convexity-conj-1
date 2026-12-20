@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ErrorProbConvexity",
   "discipline": "info-coding",
-  "sources_sha256": "a6d9ef194532dfd6f483e295de8879fb90db16fefeb3e5201144b3587abc7ea3",
+  "sources_sha256": "f5a3759e7a80a951bba90206245062fe386140e9c7eb7a86979e6807db1230cc",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -324,5 +324,6 @@
       "fidelity": "exact",
       "notes": "For positive N and M the quotient ln M/(N ln 2) is bits per real coordinate. In both constructions M = 2^B gives B/N."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
