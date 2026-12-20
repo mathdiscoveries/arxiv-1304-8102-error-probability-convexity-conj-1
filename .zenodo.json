@@ -1,0 +1,99 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes",
+  "description": "Lean 4 + Mathlib pure-kernel formalization of all 6 compared declarations (all 6 marked is_main: true in the fidelity ledger as compared target claims; grouped in prose as 3 main theorems and 3 supporting lemmas) refuting Conjecture 1 of Loyka, Kostina, and Gagnon (arXiv:1304.8102v1, Section IV) on convexity of error rates of capacity-achieving codes over a real AWGN channel at unit per-use design SNR s = 1 (equivalent to average unit energy SNR gamma = N s): SNR rescaling equivalence, radial-nesting monotonicity of individual SER, non-increasingness of bounded-above convex functions on [a, infinity), random-coding existence of capacity-achieving equal-energy spherical codes in R^L with maximal symbol error at most exp(-sqrt(L)/32) for all s >= 1, Construction 1 proving existence of binary-labeled equal-energy codes refuting average SER and average BER convexity under vanishing average error (proved via Cartesian-product witnesses and midpoint failure at s in {1, 3, 5}), and Construction 2 proving existence of binary-cardinality equal-energy codes refuting decoded-pair PEP convexity (eq. (7)) under uniformly vanishing maximal error via strict increase from s = 1 to s = 16/9 (proved via Cartesian-product witnesses). All 6 compared declarations in Solution.lean and the ErrorProbConvexity library have zero sorry, zero native_decide, and standard axioms only. Theorem 9 eq. (34) stays intact, an unformalized Ehrhard remark establishes convexity of every individual SER and the average SER on [s_0, infinity) whenever maximal symbol error at design SNR satisfies max_i P_{ei}(s_0) <= 1/2 (in particular eventually for code families with vanishing maximal SER at design SNR), and maximal-error average BER is left unresolved by the submitted constructions. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "information theory",
+    "AWGN channel",
+    "error-rate convexity",
+    "capacity-achieving codes",
+    "maximum-likelihood decoding",
+    "pairwise error probability",
+    "cs.IT",
+    "math.IT",
+    "math.PR",
+    "MSC 2020: 94A24",
+    "MSC 2020: 94B65",
+    "MSC 2020: 60E15"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1304.8102",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/TIT.2013.2267772",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1004.2683",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/ISIT.2010.5513337",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0911.3921",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/TIT.2010.2040965",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1206.3189",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/TIT.2013.2243801",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.7146/math.scand.a-12035",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TIT.2013.2290712",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TSP.2013.2296273",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TSP.2013.2259820",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

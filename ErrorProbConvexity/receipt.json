@@ -1,0 +1,2222 @@
+{
+  "status": "PASS",
+  "verify_file": "ErrorProbConvexity/Verify.lean",
+  "print_axioms_statements": 138,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 93,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.avgBER",
+      "snippet": "(1 / ((M : ℝ) * (B : ℝ))) *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 83,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.avgSER",
+      "snippet": "(1 / (M : ℝ)) * ∑ i : Fin M, serOf C i s",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 104,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.awgnCapacity",
+      "snippet": "(1 / 2 : ℝ) * Real.log (1 + s) / Real.log 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 104,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.awgnCapacity",
+      "api": "Real.log",
+      "snippet": "(1 / 2 : ℝ) * Real.log (1 + s) / Real.log 2",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 108,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.codeRate",
+      "snippet": "Real.log (M : ℝ) / ((N : ℝ) * Real.log 2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 108,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.codeRate",
+      "api": "Real.log",
+      "snippet": "Real.log (M : ℝ) / ((N : ℝ) * Real.log 2)",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 50,
+      "kind": "nat_truncating_sub",
+      "declaration": "ErrorProbConvexity.distSq",
+      "snippet": "∑ i : Fin N, (x i - y i) ^ 2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 99,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.energyOneError",
+      "snippet": "f (γ / (N : ℝ))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 74,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.pep",
+      "api": ".toReal",
+      "snippet": "((stdGauss N) {z | scaleAdd (C.codeword i) z s ∈ mlVoronoi C j}).toReal",
+      "details": [
+        ".toReal",
+        "ENNReal.toReal"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 174,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.refutation_max_error_pep_convexity",
+      "snippet": "(∀ n, pep (C n) (i₀ n) (j₀ n) 1 < pep (C n) (i₀ n) (j₀ n) (16 / 9 : ℝ)) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 55,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.scaleAdd",
+      "snippet": "fun i => x i + z i / Real.sqrt s",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 55,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.scaleAdd",
+      "api": "Real.sqrt",
+      "snippet": "fun i => x i + z i / Real.sqrt s",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 79,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.serOf",
+      "api": ".toReal",
+      "snippet": "((stdGauss N) {z | scaleAdd (C.codeword i) z s ∉ mlVoronoi C i}).toReal",
+      "details": [
+        ".toReal",
+        "ENNReal.toReal"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 133,
+      "kind": "division_operator",
+      "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "snippet": "let k := Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 136,
+      "kind": "junk_value_api",
+      "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "api": "Real.sqrt",
+      "snippet": "serOf C i s ≤ Real.exp (-Real.sqrt (L : ℝ) / 32)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 133,
+      "kind": "nat_truncating_sub",
+      "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "snippet": "let k := Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 6,
+    "exact_lean_claims": 6,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 6,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "ErrorProbConvexity",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ErrorProbConvexity/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "a6d9ef194532dfd6f483e295de8879fb90db16fefeb3e5201144b3587abc7ea3",
+  "per_file_sha256": {
+    "ErrorProbConvexity.lean": "da60797d1ffbfef91a70140bf0657b19b02b3444898b58306776ebd941903e33",
+    "ErrorProbConvexity/Construction1.lean": "c4d9518c399c3781d9c290c712af101fb5a18c96f12c95953c07f5778f35b65e",
+    "ErrorProbConvexity/Construction2.lean": "c7b7f218c9b1d29f4091b7a403a8141e7841f7769d0b7b30a40359e39b4e6df8",
+    "ErrorProbConvexity/Defs.lean": "c63f23de9d261f58f011a1c6dc875b064af44cc361646529ad6c3bdeaf8e2522",
+    "ErrorProbConvexity/GaussianTools.lean": "cbe28e989b4534b04ecf63e126223c9bf2b64aef8b87f6afb54d9ddb2cbb5e23",
+    "ErrorProbConvexity/ProductDecoding.lean": "22c0549fb3bd66b31108d4178133e844306ad8a301d8153a9731c4cdc7923c22",
+    "ErrorProbConvexity/Sanity.lean": "6b2080f497c597c51a9f797bcafee8e38e1be31b32b16b4e702662d340d9731e",
+    "ErrorProbConvexity/SphericalCode.lean": "5df54e1afb1a7c60a9893aac0b15239ab07d69a79af59c11fc34ed4f1159e666",
+    "ErrorProbConvexity/Verify.lean": "082f0990353e800b9c0650a09ffc7c4a1941c3c8908b4dcf77018ad9873c34ae"
+  },
+  "inputs_sha256": {
+    "ErrorProbConvexity/Verify.lean": "082f0990353e800b9c0650a09ffc7c4a1941c3c8908b4dcf77018ad9873c34ae",
+    "ErrorProbConvexity.lean": "da60797d1ffbfef91a70140bf0657b19b02b3444898b58306776ebd941903e33",
+    "ErrorProbConvexity/Construction1.lean": "c4d9518c399c3781d9c290c712af101fb5a18c96f12c95953c07f5778f35b65e",
+    "ErrorProbConvexity/Construction2.lean": "c7b7f218c9b1d29f4091b7a403a8141e7841f7769d0b7b30a40359e39b4e6df8",
+    "ErrorProbConvexity/Defs.lean": "c63f23de9d261f58f011a1c6dc875b064af44cc361646529ad6c3bdeaf8e2522",
+    "ErrorProbConvexity/GaussianTools.lean": "cbe28e989b4534b04ecf63e126223c9bf2b64aef8b87f6afb54d9ddb2cbb5e23",
+    "ErrorProbConvexity/ProductDecoding.lean": "22c0549fb3bd66b31108d4178133e844306ad8a301d8153a9731c4cdc7923c22",
+    "ErrorProbConvexity/SphericalCode.lean": "5df54e1afb1a7c60a9893aac0b15239ab07d69a79af59c11fc34ed4f1159e666",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "3abfc0983f88f5097551214581256bdd8a46328e84bb35872adc060307b88cb2"
+  },
+  "per_file_code_signatures": {
+    "ErrorProbConvexity.lean": {
+      "code_sha256": "411285111875849c4efa5f6b2498506c7ea153f7c93161e84e032fd3cb37ffe5",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/Construction1.lean": {
+      "code_sha256": "42079b0735881fce843d3bc18e1bba5b4ac44b9d139a0b5b1cb52b486f5ffd75",
+      "code_lines": 2428,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "mod_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "decl_doc"
+        ],
+        [
+          1079,
+          false,
+          "decl_doc"
+        ],
+        [
+          1082,
+          false,
+          "decl_doc"
+        ],
+        [
+          1084,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
+          false,
+          "mod_doc"
+        ],
+        [
+          1744,
+          false,
+          "mod_doc"
+        ],
+        [
+          1745,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/Construction2.lean": {
+      "code_sha256": "e948c6d750659ab3cc4588709d1e615530589e9f3bfa02df73562e3ef12fea24",
+      "code_lines": 1369,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "mod_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "mod_doc"
+        ],
+        [
+          583,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/Defs.lean": {
+      "code_sha256": "4613433d9a092399b68d9658293124f6271093a1439fcbf3abbecb4af737922e",
+      "code_lines": 47,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/GaussianTools.lean": {
+      "code_sha256": "1bfbc2157488bee6535f150ff3153042ccb61c0bfc1b50585d8cb2b38d1a7a9b",
+      "code_lines": 1219,
+      "doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "mod_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          678,
+          false,
+          "mod_doc"
+        ],
+        [
+          678,
+          false,
+          "decl_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "mod_doc"
+        ],
+        [
+          857,
+          false,
+          "decl_doc"
+        ],
+        [
+          933,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/ProductDecoding.lean": {
+      "code_sha256": "ed5d6df7be0815db68b859b406ed1cf5b079c6604af729698ae32170a64de183",
+      "code_lines": 473,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "mod_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/Sanity.lean": {
+      "code_sha256": "d039e71584d155f9572b1eebf832a2564c88660ea8877529c6df32896cfe8d09",
+      "code_lines": 276,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/SphericalCode.lean": {
+      "code_sha256": "932725661e8b7b792aff08fe884ccb8a41a1e280ad8d6592f4b3a616466a3da3",
+      "code_lines": 1145,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "mod_doc"
+        ],
+        [
+          739,
+          false,
+          "mod_doc"
+        ],
+        [
+          739,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ErrorProbConvexity/Verify.lean": {
+      "code_sha256": "d841920a982d400e0c28e59337ffadb2cd74ace7b5eb8d3c69f83445bc8980b4",
+      "code_lines": 140,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "3abfc0983f88f5097551214581256bdd8a46328e84bb35872adc060307b88cb2",
+    "lakefile.toml": "111d0f03f0d6068ca75a2b9a31695e4a14f05bb91d67282649513c646ab1880d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ErrorProbConvexity.Sanity.sanity_auxCode1_exists",
+      "ErrorProbConvexity.Sanity.neg_convex_unbounded_not_antitone",
+      "ErrorProbConvexity.Sanity.sanity_neg_avgSER_zero",
+      "ErrorProbConvexity.Sanity.sanity_neg_pep_cross_zero",
+      "ErrorProbConvexity.Sanity.neg_rescaling_fails_at_zero",
+      "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_neg",
+      "ErrorProbConvexity.Sanity.refutation_max_error_pep_convexity_nonvacuous",
+      "ErrorProbConvexity.Sanity.spherical_capacity_code_exists_nonvacuous",
+      "ErrorProbConvexity.Sanity.sanity_pos_stdGauss_univ",
+      "ErrorProbConvexity.Sanity.sanity_neg_scaleAdd_one",
+      "ErrorProbConvexity.Sanity.sanity_pos_hammingDist_diff",
+      "ErrorProbConvexity.Sanity.sanity_auxCode2_exists",
+      "ErrorProbConvexity.Sanity.sanity_pos_avgBER_zero",
+      "ErrorProbConvexity.Sanity.sanity_pos_serOf_zero",
+      "ErrorProbConvexity.Sanity.sanity_neg_serOf_zero",
+      "ErrorProbConvexity.Sanity.sanity_pos_dot_ones",
+      "ErrorProbConvexity.Sanity.sanity_neg_mlVoronoi_origin",
+      "ErrorProbConvexity.Sanity.sanity_neg_distSq_antipodal",
+      "ErrorProbConvexity.Sanity.sanity_pos_energyOneError_linear",
+      "ErrorProbConvexity.Sanity.sanity_neg_codeRate_pow2",
+      "ErrorProbConvexity.Sanity.neg_trivial_code_below_capacity",
+      "ErrorProbConvexity.Sanity.sanity_awgnCapacity_one",
+      "ErrorProbConvexity.Sanity.sanity_codeRate_pow2",
+      "ErrorProbConvexity.Sanity.sanity_pos_avgSER_zero",
+      "ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous",
+      "ErrorProbConvexity.Sanity.sanity_neg_dot_zero",
+      "ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous",
+      "ErrorProbConvexity.Sanity.sanity_pos_scaleAdd_one",
+      "ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous",
+      "ErrorProbConvexity.Sanity.sanity_neg_energyOneError_linear",
+      "ErrorProbConvexity.Sanity.neg_zero_not_equal_energy_dim1",
+      "ErrorProbConvexity.Sanity.refutation_avg_ser_and_ber_convexity_nonvacuous",
+      "ErrorProbConvexity.Sanity.neg_origin_not_in_antipodal_voronoi",
+      "ErrorProbConvexity.Sanity.sanity_neg_awgnCapacity_one",
+      "ErrorProbConvexity.Sanity.neg_bounded_nonconvex_not_antitone",
+      "ErrorProbConvexity.Sanity.sanity_neg_hammingDist_same",
+      "ErrorProbConvexity.Sanity.sanity_pos_distSq_antipodal",
+      "ErrorProbConvexity.Sanity.sanity_pos_pep_self_zero",
+      "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_pos",
+      "ErrorProbConvexity.Sanity.sanity_neg_avgBER_zero",
+      "ErrorProbConvexity.Sanity.sanity_neg_stdGauss_empty",
+      "ErrorProbConvexity.Sanity.sanity_neg_equalEnergyCode_distinct"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 23,
+    "negative_tests": 14,
+    "errors": []
+  },
+  "declarations_verified": 138,
+  "axioms_stdout_sha256": "b5ad4fee2c72f1a735c6e90505256ec8a84a17bfa990aed1ed88b64c05263d9f",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ErrorProbConvexity.normSq_nonneg": "∀ {N : Nat} (x : Fin N → Real), Real.instLE.le 0 (ErrorProbConvexity.normSq x)",
+      "ErrorProbConvexity.normSq_eq_zero_iff": "∀ {N : Nat} (x : Fin N → Real), Iff (Eq (ErrorProbConvexity.normSq x) 0) (Eq x 0)",
+      "ErrorProbConvexity.distSq_nonneg": "∀ {N : Nat} (x y : Fin N → Real), Real.instLE.le 0 (ErrorProbConvexity.distSq x y)",
+      "ErrorProbConvexity.distSq_symm": "∀ {N : Nat} (x y : Fin N → Real), Eq (ErrorProbConvexity.distSq x y) (ErrorProbConvexity.distSq y x)",
+      "ErrorProbConvexity.distSq_eq_zero_iff": "∀ {N : Nat} (x y : Fin N → Real), Iff (Eq (ErrorProbConvexity.distSq x y) 0) (Eq x y)",
+      "ErrorProbConvexity.distSq_pos_of_ne": "∀ {N : Nat} {x y : Fin N → Real}, Ne x y → Real.instLT.lt 0 (ErrorProbConvexity.distSq x y)",
+      "ErrorProbConvexity.distSq_expand": "∀ {N : Nat} (x y : Fin N → Real),   Eq (ErrorProbConvexity.distSq x y)     (instHAdd.hAdd (instHSub.hSub (ErrorProbConvexity.normSq x) (instHMul.hMul 2 (ErrorProbConvexity.dot x y)))       (ErrorProbConvexity.normSq y))",
+      "ErrorProbConvexity.dot_comm": "∀ {N : Nat} (x y : Fin N → Real), Eq (ErrorProbConvexity.dot x y) (ErrorProbConvexity.dot y x)",
+      "ErrorProbConvexity.dot_add_left": "∀ {N : Nat} (x y z : Fin N → Real),   Eq (ErrorProbConvexity.dot (instHAdd.hAdd x y) z)     (instHAdd.hAdd (ErrorProbConvexity.dot x z) (ErrorProbConvexity.dot y z))",
+      "ErrorProbConvexity.dot_sub_left": "∀ {N : Nat} (x y z : Fin N → Real),   Eq (ErrorProbConvexity.dot (instHSub.hSub x y) z)     (instHSub.hSub (ErrorProbConvexity.dot x z) (ErrorProbConvexity.dot y z))",
+      "ErrorProbConvexity.dot_smul_left": "∀ {N : Nat} (c : Real) (x y : Fin N → Real),   Eq (ErrorProbConvexity.dot (fun i => instHMul.hMul c (x i)) y) (instHMul.hMul c (ErrorProbConvexity.dot x y))",
+      "ErrorProbConvexity.normSq_add": "∀ {N : Nat} (x y : Fin N → Real),   Eq (ErrorProbConvexity.normSq (instHAdd.hAdd x y))     (instHAdd.hAdd (instHAdd.hAdd (ErrorProbConvexity.normSq x) (instHMul.hMul 2 (ErrorProbConvexity.dot x y)))       (ErrorProbConvexity.normSq y))",
+      "ErrorProbConvexity.normSq_sub": "∀ {N : Nat} (x y : Fin N → Real), Eq (ErrorProbConvexity.normSq (instHSub.hSub x y)) (ErrorProbConvexity.distSq x y)",
+      "ErrorProbConvexity.distSq_scaleAdd_sub_self": "∀ {N : Nat} (x k z : Fin N → Real) {s : Real},   Real.instLT.lt 0 s →     Eq       (instHSub.hSub (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) k)         (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) x))       (instHSub.hSub (ErrorProbConvexity.distSq x k)         (instHDiv.hDiv (instHMul.hMul 2 (ErrorProbConvexity.dot (instHSub.hSub k x) z)) s.sqrt))",
+      "ErrorProbConvexity.distSq_scaleAdd_lt_iff": "∀ {N : Nat} (x k z : Fin N → Real) {s : Real},   Real.instLT.lt 0 s →     Iff       (Real.instLT.lt (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) x)         (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) k))       (Real.instLT.lt (instHMul.hMul 2 (ErrorProbConvexity.dot (instHSub.hSub k x) z))         (instHMul.hMul s.sqrt (ErrorProbConvexity.distSq x k)))",
+      "ErrorProbConvexity.distSq_scaleAdd_le_iff": "∀ {N : Nat} (x k z : Fin N → Real) {s : Real},   Real.instLT.lt 0 s →     Iff       (Real.instLE.le (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) k)         (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) x))       (Real.instLE.le (instHMul.hMul s.sqrt (ErrorProbConvexity.distSq x k))         (instHMul.hMul 2 (ErrorProbConvexity.dot (instHSub.hSub k x) z)))",
+      "ErrorProbConvexity.distSq_scaleAdd_pair_diff": "∀ {N : Nat} (x a b z : Fin N → Real) {s : Real},   Real.instLT.lt 0 s →     Eq       (instHSub.hSub (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) b)         (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd x z s) a))       (instHSub.hSub (instHSub.hSub (ErrorProbConvexity.distSq x b) (ErrorProbConvexity.distSq x a))         (instHDiv.hDiv (instHMul.hMul 2 (ErrorProbConvexity.dot (instHSub.hSub b a) z)) s.sqrt))",
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": "∀ (N : Nat),   instLTNat.lt 0 N →     ∀ (f : Real → Real),       Iff (ConvexOn Real (Set.Ici N.cast) (ErrorProbConvexity.energyOneError N f)) (ConvexOn Real (Set.Ici 1) f)",
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M),   AntitoneOn (ErrorProbConvexity.serOf C i) (Set.Ioi 0)",
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": "∀ {f : Real → Real} {a B : Real},   ConvexOn Real (Set.Ici a) f →     (∀ (x : Real), Set.instMembership.mem (Set.Ici a) x → Real.instLE.le (f x) B) → AntitoneOn f (Set.Ici a)",
+      "ErrorProbConvexity.gaussTail_nonneg": "∀ (t : Real), Real.instLE.le 0 (ErrorProbConvexity.gaussTail t)",
+      "ErrorProbConvexity.gaussTail_le_one": "∀ (t : Real), Real.instLE.le (ErrorProbConvexity.gaussTail t) 1",
+      "ErrorProbConvexity.gaussTail_antitone": "Antitone ErrorProbConvexity.gaussTail",
+      "ErrorProbConvexity.gaussianReal_Ioi_eq_Ici": "∀ (t : Real),   Eq (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Ioi t))     (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Ici t))",
+      "ErrorProbConvexity.gaussianReal_Iio_eq_Iic": "∀ (t : Real),   Eq (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Iio t))     (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Iic t))",
+      "ErrorProbConvexity.gaussTail_eq_Ioi": "∀ (t : Real),   Eq (ErrorProbConvexity.gaussTail t)     (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Ioi t)).toReal",
+      "ErrorProbConvexity.gaussianReal_Iic_neg_eq_Ici": "∀ (t : Real),   Eq (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Iic (Real.instNeg.neg t)))     (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Ici t))",
+      "ErrorProbConvexity.gaussianReal_Iic_eq_one_sub_Ici": "∀ (t : Real),   Eq (MeasureTheory.Measure.instFunLike.coe (ProbabilityTheory.gaussianReal 0 1) (Set.Iic t)).toReal     (instHSub.hSub 1 (ErrorProbConvexity.gaussTail t))",
+      "ErrorProbConvexity.gaussTail_eq_integral": "∀ (t : Real),   Eq (ErrorProbConvexity.gaussTail t)     (MeasureTheory.integral (Real.measureSpace.volume.restrict (Set.Ici t)) fun x =>       ProbabilityTheory.gaussianPDFReal 0 1 x)",
+      "ErrorProbConvexity.gaussTail_le_exp": "∀ {t : Real},   Real.instLE.le 0 t →     Real.instLE.le (ErrorProbConvexity.gaussTail t) (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow t 2)) 2))",
+      "ErrorProbConvexity.gaussTail_le_mills": "∀ {t : Real},   Real.instLT.lt 0 t →     Real.instLE.le (ErrorProbConvexity.gaussTail t)       (instHDiv.hDiv (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow t 2)) 2))         (instHMul.hMul t (instHMul.hMul 2 Real.pi).sqrt))",
+      "ErrorProbConvexity.gaussTail_ge_interval": "∀ {t h : Real},   Real.instLE.le 0 t →     Real.instLT.lt 0 h →       Real.instLE.le         (instHMul.hMul (instHDiv.hDiv h (instHMul.hMul 2 Real.pi).sqrt)           (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHAdd.hAdd t h) 2)) 2)))         (ErrorProbConvexity.gaussTail t)",
+      "ErrorProbConvexity.gaussTail_ge_mills": "∀ {t : Real},   Real.instLT.lt 0 t →     Real.instLE.le       (instHDiv.hDiv         (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHAdd.hAdd t (instHDiv.hDiv 1 t)) 2)) 2))         (instHMul.hMul t (instHMul.hMul 2 Real.pi).sqrt))       (ErrorProbConvexity.gaussTail t)",
+      "ErrorProbConvexity.measurable_dot": "∀ {N : Nat} (v : Fin N → Real), Measurable fun z => ErrorProbConvexity.dot v z",
+      "ErrorProbConvexity.measurable_normSq": "∀ (N : Nat), Measurable fun z => ErrorProbConvexity.normSq z",
+      "ErrorProbConvexity.measurable_distSq_right": "∀ {N : Nat} (x : Fin N → Real), Measurable fun y => ErrorProbConvexity.distSq y x",
+      "ErrorProbConvexity.measurable_scaleAdd": "∀ {N : Nat} (x : Fin N → Real) (s : Real), Measurable fun z => ErrorProbConvexity.scaleAdd x z s",
+      "ErrorProbConvexity.stdGauss_map_dot": "∀ (N : Nat) (v : Fin N → Real),   Eq (MeasureTheory.Measure.map (fun z => ErrorProbConvexity.dot v z) (ErrorProbConvexity.stdGauss N))     (ProbabilityTheory.gaussianReal 0 ⟨ErrorProbConvexity.normSq v, ⋯⟩)",
+      "ErrorProbConvexity.stdGauss_dot_ge": "∀ {N : Nat} {v : Fin N → Real},   Ne v 0 →     ∀ (a : Real),       Eq         (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)             (Set.ofPred fun z => Real.instLE.le a (ErrorProbConvexity.dot v z))).toReal         (ErrorProbConvexity.gaussTail (instHDiv.hDiv a (ErrorProbConvexity.normSq v).sqrt))",
+      "ErrorProbConvexity.stdGauss_dot_gt": "∀ {N : Nat} {v : Fin N → Real},   Ne v 0 →     ∀ (a : Real),       Eq         (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)             (Set.ofPred fun z => Real.instLT.lt a (ErrorProbConvexity.dot v z))).toReal         (ErrorProbConvexity.gaussTail (instHDiv.hDiv a (ErrorProbConvexity.normSq v).sqrt))",
+      "ErrorProbConvexity.stdGauss_dot_le": "∀ {N : Nat} {v : Fin N → Real},   Ne v 0 →     ∀ (a : Real),       Eq         (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)             (Set.ofPred fun z => Real.instLE.le (ErrorProbConvexity.dot v z) a)).toReal         (ErrorProbConvexity.gaussTail (instHDiv.hDiv (Real.instNeg.neg a) (ErrorProbConvexity.normSq v).sqrt))",
+      "ErrorProbConvexity.stdGauss_abs_dot_gt": "∀ {N : Nat} {v : Fin N → Real},   Ne v 0 →     ∀ {a : Real},       Real.instLE.le 0 a →         Real.instLE.le           (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)               (Set.ofPred fun z => Real.instLT.lt a (abs (ErrorProbConvexity.dot v z)))).toReal           (instHMul.hMul 2 (ErrorProbConvexity.gaussTail (instHDiv.hDiv a (ErrorProbConvexity.normSq v).sqrt)))",
+      "ErrorProbConvexity.stdGauss_hyperplane_null": "∀ {N : Nat} {v : Fin N → Real},   Ne v 0 →     ∀ (a : Real),       Eq         (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)           (Set.ofPred fun z => Eq (ErrorProbConvexity.dot v z) a))         0",
+      "ErrorProbConvexity.mlVoronoi_measurableSet": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (j : Fin M), MeasurableSet (ErrorProbConvexity.mlVoronoi C j)",
+      "ErrorProbConvexity.mlVoronoi_disjoint": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) {j₁ j₂ : Fin M},   Ne j₁ j₂ → Disjoint (ErrorProbConvexity.mlVoronoi C j₁) (ErrorProbConvexity.mlVoronoi C j₂)",
+      "ErrorProbConvexity.mlVoronoi_ties_null": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) {s : Real},   Real.instLT.lt 0 s →     Eq       (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)         (Set.instCompl.compl           (Set.iUnion fun j =>             Set.ofPred fun z =>               Set.instMembership.mem (ErrorProbConvexity.mlVoronoi C j)                 (ErrorProbConvexity.scaleAdd (C.codeword i) z s))))       0",
+      "ErrorProbConvexity.pep_nonneg": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i j : Fin M) (s : Real),   Real.instLE.le 0 (ErrorProbConvexity.pep C i j s)",
+      "ErrorProbConvexity.pep_le_one": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i j : Fin M) (s : Real),   Real.instLE.le (ErrorProbConvexity.pep C i j s) 1",
+      "ErrorProbConvexity.serOf_nonneg": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) (s : Real),   Real.instLE.le 0 (ErrorProbConvexity.serOf C i s)",
+      "ErrorProbConvexity.serOf_le_one": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) (s : Real),   Real.instLE.le (ErrorProbConvexity.serOf C i s) 1",
+      "ErrorProbConvexity.serOf_eq_one_sub_pep_self": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) (s : Real),   Eq (ErrorProbConvexity.serOf C i s) (instHSub.hSub 1 (ErrorProbConvexity.pep C i i s))",
+      "ErrorProbConvexity.sum_pep_eq_one": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) {s : Real},   Real.instLT.lt 0 s → Eq (Finset.univ.sum fun j => ErrorProbConvexity.pep C i j s) 1",
+      "ErrorProbConvexity.serOf_eq_sum_pep": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) {s : Real},   Real.instLT.lt 0 s →     Eq (ErrorProbConvexity.serOf C i s) ((Finset.univ.erase i).sum fun j => ErrorProbConvexity.pep C i j s)",
+      "ErrorProbConvexity.serOf_le_sum_gaussTail": "∀ {N M : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) {s : Real},   Real.instLT.lt 0 s →     Real.instLE.le (ErrorProbConvexity.serOf C i s)       ((Finset.univ.erase i).sum fun k =>         ErrorProbConvexity.gaussTail           (instHDiv.hDiv (instHMul.hMul s.sqrt (ErrorProbConvexity.distSq (C.codeword i) (C.codeword k)).sqrt) 2))",
+      "ErrorProbConvexity.integral_exp_mul_sq_gaussianReal": "∀ {c : Real},   Real.instLT.lt c (1 / 2) →     Eq       (MeasureTheory.integral (ProbabilityTheory.gaussianReal 0 1) fun x =>         Real.exp (instHMul.hMul c (instHPow.hPow x 2)))       (Real.instInv.inv (instHSub.hSub 1 (instHMul.hMul 2 c)).sqrt)",
+      "ErrorProbConvexity.integrable_exp_mul_sq_gaussianReal": "∀ {c : Real},   Real.instLT.lt c (1 / 2) →     MeasureTheory.Integrable (fun x => Real.exp (instHMul.hMul c (instHPow.hPow x 2)))       (ProbabilityTheory.gaussianReal 0 1)",
+      "ErrorProbConvexity.lintegral_exp_mul_sq_gaussianReal": "∀ {c : Real},   Real.instLT.lt c (1 / 2) →     Eq       (MeasureTheory.lintegral (ProbabilityTheory.gaussianReal 0 1) fun x =>         ENNReal.ofReal (Real.exp (instHMul.hMul c (instHPow.hPow x 2))))       (ENNReal.ofReal (Real.instInv.inv (instHSub.hSub 1 (instHMul.hMul 2 c)).sqrt))",
+      "ErrorProbConvexity.integral_exp_mul_normSq_stdGauss": "∀ {N : Nat} {c : Real},   Real.instLT.lt c (1 / 2) →     Eq       (MeasureTheory.integral (ErrorProbConvexity.stdGauss N) fun z =>         Real.exp (instHMul.hMul c (ErrorProbConvexity.normSq z)))       (instHPow.hPow (Real.instInv.inv (instHSub.hSub 1 (instHMul.hMul 2 c)).sqrt) N)",
+      "ErrorProbConvexity.one_le_one_sub_mul_exp": "∀ {x : Real},   Real.instLE.le 0 x →     Real.instLE.le x (1 / 2) →       Real.instLE.le 1 (instHMul.hMul (instHSub.hSub 1 x) (Real.exp (instHAdd.hAdd x (instHPow.hPow x 2))))",
+      "ErrorProbConvexity.stdGauss_normSq_tail": "∀ {L : Nat},   instLENat.le 1 L →     Real.instLE.le       (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss L)           (Set.ofPred fun z =>             Real.instLT.lt (instHAdd.hAdd L.cast (instHPow.hPow L.cast (3 / 4))) (ErrorProbConvexity.normSq z))).toReal       (Real.exp (instHMul.hMul (Real.instNeg.neg (3 / 32)) L.cast.sqrt))",
+      "ErrorProbConvexity.householderToUnit_apply_e0": "∀ {L : Nat} (hL : instLTNat.lt 0 L) (u : EuclideanSpace Real (Fin L))   (hu : Eq ((PiLp.instNorm 2 fun x => Real).norm u) 1),   Eq     (EquivLike.toFunLike.coe (ErrorProbConvexity.householderToUnit hL u hu)       (OrthonormalBasis.instFunLike.coe (EuclideanSpace.basisFun (Fin L) Real) ⟨0, hL⟩))     u",
+      "ErrorProbConvexity.stdGauss_spherical_cap_bound": "∀ {L : Nat},   instLENat.le 2 L →     ∀ {v : Fin L → Real},       Eq (ErrorProbConvexity.normSq v) 1 →         ∀ {τ : Real},           Real.instLT.lt 0 τ →             Real.instLT.lt τ 1 →               Real.instLE.le                 (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss L)                     (Set.ofPred fun g =>                       Real.instLE.le (instHMul.hMul (instHPow.hPow τ 2) (ErrorProbConvexity.normSq g))                         (instHPow.hPow (ErrorProbConvexity.dot g v) 2))).toReal                 (instHMul.hMul (instHMul.hMul 2 L.cast.sqrt)                   (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow τ 2)) (instHDiv.hDiv (instHSub.hSub L.cast 1) 2)))",
+      "ErrorProbConvexity.stdGauss_all_le_eq": "∀ (n : Nat) (t : Real),   Eq     (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss n)         (Set.ofPred fun z => ∀ (l : Fin n), Real.instLE.le (z l) t)).toReal     (instHPow.hPow (instHSub.hSub 1 (ErrorProbConvexity.gaussTail t)) n)",
+      "ErrorProbConvexity.stdGauss_all_lt_eq": "∀ (n : Nat) (t : Real),   Eq     (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss n)         (Set.ofPred fun z => ∀ (l : Fin n), Real.instLT.lt (z l) t)).toReal     (instHPow.hPow (instHSub.hSub 1 (ErrorProbConvexity.gaussTail t)) n)",
+      "ErrorProbConvexity.stdGauss_all_le_le_exp": "∀ (n : Nat) (t : Real),   Real.instLE.le     (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss n)         (Set.ofPred fun z => ∀ (l : Fin n), Real.instLE.le (z l) t)).toReal     (Real.exp (instHMul.hMul (Real.instNeg.neg n.cast) (ErrorProbConvexity.gaussTail t)))",
+      "ErrorProbConvexity.stdGauss_all_lt_le_exp": "∀ (n : Nat) (t : Real),   Real.instLE.le     (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss n)         (Set.ofPred fun z => ∀ (l : Fin n), Real.instLT.lt (z l) t)).toReal     (Real.exp (instHMul.hMul (Real.instNeg.neg n.cast) (ErrorProbConvexity.gaussTail t)))",
+      "ErrorProbConvexity.stdGauss_exists_gt_le": "∀ (n : Nat) (t : Real),   Real.instLE.le     (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss n)         (Set.ofPred fun z => Exists fun l => Real.instLT.lt t (z l))).toReal     (instHMul.hMul n.cast (ErrorProbConvexity.gaussTail t))",
+      "ErrorProbConvexity.normSq_normToSphere": "∀ (L : Nat) (hL : instLTNat.lt 0 L) (g : Fin L → Real),   Eq (ErrorProbConvexity.normSq (ErrorProbConvexity.normToSphere L hL g)) L.cast",
+      "ErrorProbConvexity.measurable_normToSphere": "∀ (L : Nat) (hL : instLTNat.lt 0 L), Measurable (ErrorProbConvexity.normToSphere L hL)",
+      "ErrorProbConvexity.stdGauss_normSq_eq_zero_null": "∀ {L : Nat},   instLTNat.lt 0 L →     Eq       (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss L)         (Set.ofPred fun g => Eq (ErrorProbConvexity.normSq g) 0))       0",
+      "ErrorProbConvexity.measurableSet_goodNoise_uncurry": "∀ (L : Nat), MeasurableSet (Set.ofPred fun p => ErrorProbConvexity.goodNoise L p.fst p.snd)",
+      "ErrorProbConvexity.stdGauss_not_goodNoise_le": "∀ {L : Nat},   instLENat.le 1 L →     ∀ {x : Fin L → Real},       Eq (ErrorProbConvexity.normSq x) L.cast →         ENNReal.instLE.le           (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss L)             (Set.ofPred fun z => Not (ErrorProbConvexity.goodNoise L x z)))           (ENNReal.ofReal             (instHAdd.hAdd (instHMul.hMul 2 (Real.exp (instHDiv.hDiv (Real.instNeg.neg L.cast.sqrt) 2)))               (Real.exp (instHMul.hMul (Real.instNeg.neg (3 / 32)) L.cast.sqrt))))",
+      "ErrorProbConvexity.capTau_bounds": "∀ {L : Nat},   instLENat.le 16 L →     And (Real.instLT.lt 0 (ErrorProbConvexity.capTau L))       (And (Real.instLT.lt (ErrorProbConvexity.capTau L) 1)         (Real.instLE.le (instHSub.hSub 1 (instHPow.hPow (ErrorProbConvexity.capTau L) 2))           (instHMul.hMul (1 / 2) (Real.exp (instHMul.hMul 5 (instHPow.hPow L.cast (-1 / 4)))))))",
+      "ErrorProbConvexity.goodNoise_competitor_implies_cap": "∀ {L : Nat} (hL : instLENat.le 16 L) {x z g : Fin L → Real},   Eq (ErrorProbConvexity.normSq x) L.cast →     ErrorProbConvexity.goodNoise L x z →       Ne (ErrorProbConvexity.normSq g) 0 →         Real.instLE.le (ErrorProbConvexity.distSq (instHAdd.hAdd x z) (ErrorProbConvexity.normToSphere L ⋯ g))             (ErrorProbConvexity.distSq (instHAdd.hAdd x z) x) →           And (Real.instLT.lt 0 (ErrorProbConvexity.normSq (instHAdd.hAdd x z)))             (Real.instLE.le               (instHMul.hMul (instHPow.hPow (ErrorProbConvexity.capTau L) 2) (ErrorProbConvexity.normSq g))               (instHPow.hPow                 (ErrorProbConvexity.dot g fun i =>                   instHDiv.hDiv (instHAdd.hAdd (x i) (z i)) (ErrorProbConvexity.normSq (instHAdd.hAdd x z)).sqrt)                 2))",
+      "ErrorProbConvexity.lintegral_codeLaw_split": "∀ (L M : Nat) (b : Fin M) (F : (Fin L → Real) → ((Subtype fun c => Ne c b) → Fin L → Real) → ENNReal),   Measurable (Function.uncurry F) →     Eq (MeasureTheory.lintegral (ErrorProbConvexity.codeLaw L M) fun G => F (G b) fun c => G c.val)       (MeasureTheory.lintegral (MeasureTheory.Measure.pi fun x => ErrorProbConvexity.stdGauss L) fun Grest =>         MeasureTheory.lintegral (ErrorProbConvexity.stdGauss L) fun gb => F gb Grest)",
+      "ErrorProbConvexity.lintegral_competitor_le": "∀ {L M : Nat} (hL : instLENat.le 16 L) {a b : Fin M},   Ne b a →     ENNReal.instLE.le       (MeasureTheory.lintegral (ErrorProbConvexity.codeLaw L M) fun G =>         MeasureTheory.lintegral (ErrorProbConvexity.stdGauss L) fun z =>           (Set.ofPred fun z =>                 And (ErrorProbConvexity.goodNoise L (ErrorProbConvexity.rawCode L M ⋯ G a) z)                   (Real.instLE.le                     (ErrorProbConvexity.distSq (instHAdd.hAdd (ErrorProbConvexity.rawCode L M ⋯ G a) z)                       (ErrorProbConvexity.rawCode L M ⋯ G b))                     (ErrorProbConvexity.distSq (instHAdd.hAdd (ErrorProbConvexity.rawCode L M ⋯ G a) z)                       (ErrorProbConvexity.rawCode L M ⋯ G a)))).indicator             1 z)       (ENNReal.ofReal         (instHMul.hMul (instHMul.hMul 2 L.cast.sqrt)           (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow (ErrorProbConvexity.capTau L) 2))             (instHDiv.hDiv (instHSub.hSub L.cast 1) 2))))",
+      "ErrorProbConvexity.exp_ge_sq_div_four": "∀ {x : Real}, Real.instLE.le 0 x → Real.instLE.le (instHDiv.hDiv (instHPow.hPow x 2) 4) (Real.exp x)",
+      "ErrorProbConvexity.spherical_error_budget": "∀ {L : Nat},   instLENat.le (instHPow.hPow 2 40) L →     have k := Nat.floor (instHSub.hSub (instHDiv.hDiv L.cast 2) (instHPow.hPow L.cast (7 / 8)));     Real.instLE.le       (instHAdd.hAdd         (instHAdd.hAdd (instHMul.hMul 2 (Real.exp (instHDiv.hDiv (Real.instNeg.neg L.cast.sqrt) 2)))           (Real.exp (instHMul.hMul (Real.instNeg.neg (3 / 32)) L.cast.sqrt)))         (instHMul.hMul (instHPow.hPow 2 (instHAdd.hAdd k 1)).cast           (instHMul.hMul (instHMul.hMul 2 L.cast.sqrt)             (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow (ErrorProbConvexity.capTau L) 2))               (instHDiv.hDiv (instHSub.hSub L.cast 1) 2)))))       (instHMul.hMul (1 / 2) (Real.exp (instHDiv.hDiv (Real.instNeg.neg L.cast.sqrt) 32)))",
+      "ErrorProbConvexity.spherical_capacity_code_exists": "Exists fun L₀ =>   ∀ (L : Nat),     instLENat.le L₀ L →       have k := Nat.floor (instHSub.hSub (instHDiv.hDiv L.cast 2) (instHPow.hPow L.cast (7 / 8)));       Exists fun C =>         ∀ (s : Real),           Real.instLE.le 1 s →             ∀ (i : Fin (instHPow.hPow 2 k)),               Real.instLE.le (ErrorProbConvexity.serOf C i s)                 (Real.exp (instHDiv.hDiv (Real.instNeg.neg L.cast.sqrt) 32))",
+      "ErrorProbConvexity.concatVec_left": "∀ {L D : Nat} (x : Fin L → Real) (y : Fin D → Real) (i : Fin L),   Eq (ErrorProbConvexity.concatVec x y (EquivLike.toFunLike.coe finSumFinEquiv (Sum.inl i))) (x i)",
+      "ErrorProbConvexity.concatVec_right": "∀ {L D : Nat} (x : Fin L → Real) (y : Fin D → Real) (j : Fin D),   Eq (ErrorProbConvexity.concatVec x y (EquivLike.toFunLike.coe finSumFinEquiv (Sum.inr j))) (y j)",
+      "ErrorProbConvexity.concatVec_injective": "∀ {L D : Nat} {x₁ x₂ : Fin L → Real} {y₁ y₂ : Fin D → Real},   Eq (ErrorProbConvexity.concatVec x₁ y₁) (ErrorProbConvexity.concatVec x₂ y₂) → And (Eq x₁ x₂) (Eq y₁ y₂)",
+      "ErrorProbConvexity.normSq_concatVec": "∀ {L D : Nat} (x : Fin L → Real) (y : Fin D → Real),   Eq (ErrorProbConvexity.normSq (ErrorProbConvexity.concatVec x y))     (instHAdd.hAdd (ErrorProbConvexity.normSq x) (ErrorProbConvexity.normSq y))",
+      "ErrorProbConvexity.distSq_concatVec": "∀ {L D : Nat} (x₁ x₂ : Fin L → Real) (y₁ y₂ : Fin D → Real),   Eq (ErrorProbConvexity.distSq (ErrorProbConvexity.concatVec x₁ y₁) (ErrorProbConvexity.concatVec x₂ y₂))     (instHAdd.hAdd (ErrorProbConvexity.distSq x₁ x₂) (ErrorProbConvexity.distSq y₁ y₂))",
+      "ErrorProbConvexity.scaleAdd_concatVec": "∀ {L D : Nat} (x z₁ : Fin L → Real) (y z₂ : Fin D → Real) (s : Real),   Eq (ErrorProbConvexity.scaleAdd (ErrorProbConvexity.concatVec x y) (ErrorProbConvexity.concatVec z₁ z₂) s)     (ErrorProbConvexity.concatVec (ErrorProbConvexity.scaleAdd x z₁ s) (ErrorProbConvexity.scaleAdd y z₂ s))",
+      "ErrorProbConvexity.prodCode_codeword_pair": "∀ {L D M₁ M₂ : Nat} (C₁ : ErrorProbConvexity.EqualEnergyCode L M₁) (C₂ : ErrorProbConvexity.EqualEnergyCode D M₂)   (i₁ : Fin M₁) (i₂ : Fin M₂),   Eq ((ErrorProbConvexity.prodCode C₁ C₂).codeword (EquivLike.toFunLike.coe finProdFinEquiv { fst := i₁, snd := i₂ }))     (ErrorProbConvexity.concatVec (C₁.codeword i₁) (C₂.codeword i₂))",
+      "ErrorProbConvexity.mlVoronoi_prodCode_iff": "∀ {L D M₁ M₂ : Nat} (C₁ : ErrorProbConvexity.EqualEnergyCode L M₁) (C₂ : ErrorProbConvexity.EqualEnergyCode D M₂)   (y₁ : Fin L → Real) (y₂ : Fin D → Real) (j₁ : Fin M₁) (j₂ : Fin M₂),   Iff     (Set.instMembership.mem       (ErrorProbConvexity.mlVoronoi (ErrorProbConvexity.prodCode C₁ C₂)         (EquivLike.toFunLike.coe finProdFinEquiv { fst := j₁, snd := j₂ }))       (ErrorProbConvexity.concatVec y₁ y₂))     (And (Set.instMembership.mem (ErrorProbConvexity.mlVoronoi C₁ j₁) y₁)       (Set.instMembership.mem (ErrorProbConvexity.mlVoronoi C₂ j₂) y₂))",
+      "ErrorProbConvexity.measurePreserving_concatVec": "∀ (L D : Nat),   MeasureTheory.MeasurePreserving (fun p => ErrorProbConvexity.concatVec p.fst p.snd)     ((ErrorProbConvexity.stdGauss L).prod (ErrorProbConvexity.stdGauss D))     (ErrorProbConvexity.stdGauss (instHAdd.hAdd L D))",
+      "ErrorProbConvexity.pep_prodCode": "∀ {L D M₁ M₂ : Nat} (C₁ : ErrorProbConvexity.EqualEnergyCode L M₁) (C₂ : ErrorProbConvexity.EqualEnergyCode D M₂)   (i₁ j₁ : Fin M₁) (i₂ j₂ : Fin M₂) (s : Real),   Eq     (ErrorProbConvexity.pep (ErrorProbConvexity.prodCode C₁ C₂)       (EquivLike.toFunLike.coe finProdFinEquiv { fst := i₁, snd := i₂ })       (EquivLike.toFunLike.coe finProdFinEquiv { fst := j₁, snd := j₂ }) s)     (instHMul.hMul (ErrorProbConvexity.pep C₁ i₁ j₁ s) (ErrorProbConvexity.pep C₂ i₂ j₂ s))",
+      "ErrorProbConvexity.serOf_prodCode": "∀ {L D M₁ M₂ : Nat} (C₁ : ErrorProbConvexity.EqualEnergyCode L M₁) (C₂ : ErrorProbConvexity.EqualEnergyCode D M₂)   (i₁ : Fin M₁) (i₂ : Fin M₂) (s : Real),   Eq     (ErrorProbConvexity.serOf (ErrorProbConvexity.prodCode C₁ C₂)       (EquivLike.toFunLike.coe finProdFinEquiv { fst := i₁, snd := i₂ }) s)     (instHSub.hSub (instHAdd.hAdd (ErrorProbConvexity.serOf C₁ i₁ s) (ErrorProbConvexity.serOf C₂ i₂ s))       (instHMul.hMul (ErrorProbConvexity.serOf C₁ i₁ s) (ErrorProbConvexity.serOf C₂ i₂ s)))",
+      "ErrorProbConvexity.avgSER_prodCode_bounds": "∀ {L D M₁ M₂ : Nat},   instLTNat.lt 0 M₁ →     instLTNat.lt 0 M₂ →       ∀ (C₁ : ErrorProbConvexity.EqualEnergyCode L M₁) (C₂ : ErrorProbConvexity.EqualEnergyCode D M₂) {s ε₁ : Real},         (∀ (i₁ : Fin M₁), Real.instLE.le (ErrorProbConvexity.serOf C₁ i₁ s) ε₁) →           And             (Real.instLE.le (instHMul.hMul (instHSub.hSub 1 ε₁) (ErrorProbConvexity.avgSER C₂ s))               (ErrorProbConvexity.avgSER (ErrorProbConvexity.prodCode C₁ C₂) s))             (Real.instLE.le (ErrorProbConvexity.avgSER (ErrorProbConvexity.prodCode C₁ C₂) s)               (instHAdd.hAdd ε₁ (ErrorProbConvexity.avgSER C₂ s)))",
+      "ErrorProbConvexity.pep_reindexCode": "∀ {N M₁ M₂ : Nat} (h : Eq M₁ M₂) (C : ErrorProbConvexity.EqualEnergyCode N M₁) (i j : Fin M₂) (s : Real),   Eq (ErrorProbConvexity.pep (ErrorProbConvexity.reindexCode h C) i j s)     (ErrorProbConvexity.pep C (Fin.cast ⋯ i) (Fin.cast ⋯ j) s)",
+      "ErrorProbConvexity.serOf_reindexCode": "∀ {N M₁ M₂ : Nat} (h : Eq M₁ M₂) (C : ErrorProbConvexity.EqualEnergyCode N M₁) (i : Fin M₂) (s : Real),   Eq (ErrorProbConvexity.serOf (ErrorProbConvexity.reindexCode h C) i s) (ErrorProbConvexity.serOf C (Fin.cast ⋯ i) s)",
+      "ErrorProbConvexity.avgSER_reindexCode": "∀ {N M₁ M₂ : Nat} (h : Eq M₁ M₂) (C : ErrorProbConvexity.EqualEnergyCode N M₁) (s : Real),   Eq (ErrorProbConvexity.avgSER (ErrorProbConvexity.reindexCode h C) s) (ErrorProbConvexity.avgSER C s)",
+      "ErrorProbConvexity.hammingDist_prodLabel": "∀ {B₁ B₂ : Nat} (label₁ : Equiv (Fin (instHPow.hPow 2 B₁)) (Fin B₁ → Bool))   (label₂ : Equiv (Fin (instHPow.hPow 2 B₂)) (Fin B₂ → Bool)) (i₁ j₁ : Fin (instHPow.hPow 2 B₁))   (i₂ j₂ : Fin (instHPow.hPow 2 B₂)),   Eq     (ErrorProbConvexity.hammingDist       (EquivLike.toFunLike.coe (ErrorProbConvexity.prodLabel label₁ label₂)         (Fin.cast ⋯ (EquivLike.toFunLike.coe finProdFinEquiv { fst := i₁, snd := i₂ })))       (EquivLike.toFunLike.coe (ErrorProbConvexity.prodLabel label₁ label₂)         (Fin.cast ⋯ (EquivLike.toFunLike.coe finProdFinEquiv { fst := j₁, snd := j₂ }))))     (instHAdd.hAdd       (ErrorProbConvexity.hammingDist (EquivLike.toFunLike.coe label₁ i₁) (EquivLike.toFunLike.coe label₁ j₁))       (ErrorProbConvexity.hammingDist (EquivLike.toFunLike.coe label₂ i₂) (EquivLike.toFunLike.coe label₂ j₂)))",
+      "ErrorProbConvexity.hammingDist_self": "∀ {B : Nat} (a : Fin B → Bool), Eq (ErrorProbConvexity.hammingDist a a) 0",
+      "ErrorProbConvexity.hammingDist_le": "∀ {B : Nat} (a b : Fin B → Bool), instLENat.le (ErrorProbConvexity.hammingDist a b) B",
+      "ErrorProbConvexity.two_mul_sum_hammingDist": "∀ (B : Nat) (a : Fin B → Bool),   Eq (instHMul.hMul 2 (Finset.univ.sum fun b => ErrorProbConvexity.hammingDist a b))     (instHMul.hMul B (instHPow.hPow 2 B))",
+      "ErrorProbConvexity.avgBER_prodCodePow": "∀ {L D B₁ B₂ : Nat},   instLTNat.lt 0 B₁ →     instLTNat.lt 0 B₂ →       ∀ (C₁ : ErrorProbConvexity.EqualEnergyCode L (instHPow.hPow 2 B₁))         (C₂ : ErrorProbConvexity.EqualEnergyCode D (instHPow.hPow 2 B₂))         (label₁ : Equiv (Fin (instHPow.hPow 2 B₁)) (Fin B₁ → Bool))         (label₂ : Equiv (Fin (instHPow.hPow 2 B₂)) (Fin B₂ → Bool)) {s : Real},         Real.instLT.lt 0 s →           Eq             (ErrorProbConvexity.avgBER (ErrorProbConvexity.prodCodePow C₁ C₂)               (ErrorProbConvexity.prodLabel label₁ label₂) s)             (instHAdd.hAdd               (instHMul.hMul (instHDiv.hDiv B₁.cast (instHAdd.hAdd B₁ B₂).cast) (ErrorProbConvexity.avgBER C₁ label₁ s))               (instHMul.hMul (instHDiv.hDiv B₂.cast (instHAdd.hAdd B₁ B₂).cast)                 (ErrorProbConvexity.avgBER C₂ label₂ s)))",
+      "ErrorProbConvexity.avgBER_le_maxSER": "∀ {N M B : Nat},   instLTNat.lt 0 M →     instLTNat.lt 0 B →       ∀ (C : ErrorProbConvexity.EqualEnergyCode N M) (label : Equiv (Fin M) (Fin B → Bool)) {s ε : Real},         Real.instLT.lt 0 s →           (∀ (i : Fin M), Real.instLE.le (ErrorProbConvexity.serOf C i s) ε) →             Real.instLE.le (ErrorProbConvexity.avgBER C label s) ε",
+      "ErrorProbConvexity.avgBER_nonneg": "∀ {N M B : Nat} (C : ErrorProbConvexity.EqualEnergyCode N M) (label : Equiv (Fin M) (Fin B → Bool)) (s : Real),   Real.instLE.le 0 (ErrorProbConvexity.avgBER C label s)",
+      "ErrorProbConvexity.lt_sq_succ_of_lt": "∀ {m k : Nat}, instLTNat.lt k m → instLTNat.lt k (instHAdd.hAdd (instHMul.hMul m m) 1)",
+      "ErrorProbConvexity.uParam_sq": "∀ {m : Nat}, instLENat.le 1 m → Eq (instHPow.hPow (ErrorProbConvexity.uParam m) 2) (instHMul.hMul 2 (Real.log m.cast))",
+      "ErrorProbConvexity.uParam_pos": "∀ {m : Nat}, instLENat.le 2 m → Real.instLT.lt 0 (ErrorProbConvexity.uParam m)",
+      "ErrorProbConvexity.exp_neg_sq_uParam_div_two": "∀ {m : Nat},   instLENat.le 1 m →     ∀ (c : Real),       Eq         (Real.exp           (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHMul.hMul c (ErrorProbConvexity.uParam m)) 2)) 2))         (instHPow.hPow m.cast (Real.instNeg.neg (instHPow.hPow c 2)))",
+      "ErrorProbConvexity.gaussTail_mul_uParam_le": "∀ {m : Nat},   instLENat.le 1 m →     ∀ {c : Real},       Real.instLE.le 0 c →         Real.instLE.le (ErrorProbConvexity.gaussTail (instHMul.hMul c (ErrorProbConvexity.uParam m)))           (instHPow.hPow m.cast (Real.instNeg.neg (instHPow.hPow c 2)))",
+      "ErrorProbConvexity.tendsto_sub_one_mul_gaussTail_uParam": "∀ {c : Real},   Real.instLT.lt 0 c →     Real.instLT.lt c 1 →       ∀ {seq : Nat → Nat},         Filter.Tendsto (fun n => (seq n).cast) Filter.atTop Filter.atTop →           Filter.Tendsto             (fun n =>               instHDiv.hDiv                 (instHMul.hMul (instHSub.hSub (seq n).cast 1)                   (ErrorProbConvexity.gaussTail (instHMul.hMul c (ErrorProbConvexity.uParam (seq n)))))                 (Real.log (seq n).cast))             Filter.atTop Filter.atTop",
+      "ErrorProbConvexity.aux1_energy_ok": "∀ {r : Nat},   instLENat.le 6 r →     have m := instHPow.hPow 2 r;     have D := (instHAdd.hAdd (instHMul.hMul m m) 1).cast;     Real.instLE.le (instHMul.hMul 16 (instHPow.hPow (ErrorProbConvexity.uParam m) 2)) (instHDiv.hDiv D 2)",
+      "ErrorProbConvexity.normSq_auxWord1": "∀ {r : Nat},   instLENat.le 6 r →     ∀ (idx : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))),       Eq (ErrorProbConvexity.normSq (ErrorProbConvexity.auxWord1 r idx))         (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1).cast",
+      "ErrorProbConvexity.auxWord1_injective": "∀ {r : Nat}, instLENat.le 6 r → Function.Injective (ErrorProbConvexity.auxWord1 r)",
+      "ErrorProbConvexity.distSq_auxWord1_AA": "∀ {r : Nat} {i j : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))},   instLTNat.lt i.val (instHPow.hPow 2 r) →     instLTNat.lt j.val (instHPow.hPow 2 r) →       Ne i j →         Eq (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord1 r i) (ErrorProbConvexity.auxWord1 r j))           (instHDiv.hDiv (instHPow.hPow (ErrorProbConvexity.uParam (instHPow.hPow 2 r)) 2) 2)",
+      "ErrorProbConvexity.distSq_auxWord1_BB": "∀ {r : Nat} {i j : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))},   Not (instLTNat.lt i.val (instHPow.hPow 2 r)) →     Not (instLTNat.lt j.val (instHPow.hPow 2 r)) →       Ne i j →         Eq (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord1 r i) (ErrorProbConvexity.auxWord1 r j))           (instHMul.hMul 32 (instHPow.hPow (ErrorProbConvexity.uParam (instHPow.hPow 2 r)) 2))",
+      "ErrorProbConvexity.distSq_auxWord1_AB": "∀ {r : Nat},   instLENat.le 6 r →     ∀ {i j : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))},       instLTNat.lt i.val (instHPow.hPow 2 r) →         Not (instLTNat.lt j.val (instHPow.hPow 2 r)) →           Real.instLE.le (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1).cast             (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord1 r i) (ErrorProbConvexity.auxWord1 r j))",
+      "ErrorProbConvexity.finProdFinEquiv_zero_val": "∀ {m : Nat} (hm : instLTNat.lt 0 m) (b : Fin m),   Eq (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, hm⟩, snd := b }).val b.val",
+      "ErrorProbConvexity.distSq_auxWord1_AA_lt_iff": "∀ {r : Nat},   instLENat.le 6 r →     ∀ (b₁ b₂ c : Fin (instHPow.hPow 2 r)),       Ne c b₂ →         ∀ (z : Fin (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1) → Real) {s : Real},           Real.instLT.lt 0 s →             Iff               (Real.instLT.lt                 (ErrorProbConvexity.distSq                   (ErrorProbConvexity.scaleAdd                     (ErrorProbConvexity.auxWord1 r                       (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := b₁ }))                     z s)                   (ErrorProbConvexity.auxWord1 r                     (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := b₂ })))                 (ErrorProbConvexity.distSq                   (ErrorProbConvexity.scaleAdd                     (ErrorProbConvexity.auxWord1 r                       (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := b₁ }))                     z s)                   (ErrorProbConvexity.auxWord1 r                     (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := c }))))               (Real.instLT.lt                 (ite (Eq c b₁)                   (instHAdd.hAdd (z ⟨c.val, ⋯⟩)                     (instHMul.hMul (instHDiv.hDiv s.sqrt 2) (ErrorProbConvexity.uParam (instHPow.hPow 2 r))))                   (ite (Eq b₂ b₁)                     (instHSub.hSub (z ⟨c.val, ⋯⟩)                       (instHMul.hMul (instHDiv.hDiv s.sqrt 2) (ErrorProbConvexity.uParam (instHPow.hPow 2 r))))                     (z ⟨c.val, ⋯⟩)))                 (z ⟨b₂.val, ⋯⟩))",
+      "ErrorProbConvexity.pGroupA_nonneg": "∀ (r : Nat) (s : Real), Real.instLE.le 0 (ErrorProbConvexity.pGroupA r s)",
+      "ErrorProbConvexity.pGroupA_le_one": "∀ (r : Nat) (s : Real), Real.instLE.le (ErrorProbConvexity.pGroupA r s) 1",
+      "ErrorProbConvexity.stdGauss_swap_measure": "∀ {N : Nat} (a b : Fin N) (S : Set (Fin N → Real)),   MeasurableSet S →     Eq       (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N)         (Set.preimage (fun z => Function.comp z (EquivLike.toFunLike.coe (Equiv.swap a b))) S))       (MeasureTheory.Measure.instFunLike.coe (ErrorProbConvexity.stdGauss N) S)",
+      "ErrorProbConvexity.aOnly_err_eq_pGroupA": "∀ {r : Nat},   instLENat.le 6 r →     ∀ (b₁ : Fin (instHPow.hPow 2 r)) {s : Real},       Real.instLT.lt 0 s →         Eq           (MeasureTheory.Measure.instFunLike.coe               (ErrorProbConvexity.stdGauss (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1))               (Set.ofPred fun z =>                 Not                   (Set.instMembership.mem (ErrorProbConvexity.aOnlyWin r b₁)                     (ErrorProbConvexity.scaleAdd                       (ErrorProbConvexity.auxWord1 r                         (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := b₁ }))                       z s)))).toReal           (ErrorProbConvexity.pGroupA r s)",
+      "ErrorProbConvexity.aOnly_win_prob_eq": "∀ {r : Nat},   instLENat.le 6 r →     ∀ {b₁ b₂ : Fin (instHPow.hPow 2 r)},       Ne b₂ b₁ →         ∀ {s : Real},           Real.instLT.lt 0 s →             Eq               (MeasureTheory.Measure.instFunLike.coe                   (ErrorProbConvexity.stdGauss                     (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1))                   (Set.ofPred fun z =>                     Set.instMembership.mem (ErrorProbConvexity.aOnlyWin r b₂)                       (ErrorProbConvexity.scaleAdd                         (ErrorProbConvexity.auxWord1 r                           (EquivLike.toFunLike.coe finProdFinEquiv { fst := ⟨0, ⋯⟩, snd := b₁ }))                         z s))).toReal               (instHDiv.hDiv (ErrorProbConvexity.pGroupA r s) (instHSub.hSub (instHPow.hPow 2 r) 1))",
+      "ErrorProbConvexity.crossGroup_beats_A_le": "∀ {r : Nat},   instLENat.le 6 r →     ∀ {i : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))},       instLTNat.lt i.val (instHPow.hPow 2 r) →         ∀ {s : Real},           Real.instLE.le 1 s →             Real.instLE.le               (MeasureTheory.Measure.instFunLike.coe                   (ErrorProbConvexity.stdGauss                     (instHAdd.hAdd (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r)) 1))                   (Set.ofPred fun z =>                     Exists fun j =>                       And (Not (instLTNat.lt j.val (instHPow.hPow 2 r)))                         (Real.instLE.le                           (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd (ErrorProbConvexity.auxWord1 r i) z s)                             (ErrorProbConvexity.auxWord1 r j))                           (ErrorProbConvexity.distSq (ErrorProbConvexity.scaleAdd (ErrorProbConvexity.auxWord1 r i) z s)                             (ErrorProbConvexity.auxWord1 r i))))).toReal               (instHMul.hMul (instHPow.hPow (instHPow.hPow 2 r) 2)                 (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHPow.hPow 2 r) 2)) 8)))",
+      "ErrorProbConvexity.serOf_auxCode1_B_le": "∀ {r : Nat} (hr : instLENat.le 6 r) {i : Fin (instHMul.hMul (instHPow.hPow 2 r) (instHPow.hPow 2 r))},   Not (instLTNat.lt i.val (instHPow.hPow 2 r)) →     ∀ {s : Real},       Real.instLE.le 1 s →         Real.instLE.le (ErrorProbConvexity.serOf (ErrorProbConvexity.auxCode1 r hr) i s)           (instHAdd.hAdd             (instHMul.hMul (instHPow.hPow (instHPow.hPow 2 r) 2)               (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHPow.hPow 2 r) 2)) 8)))             (instHPow.hPow (instHPow.hPow 2 r) (-6)))",
+      "ErrorProbConvexity.avgSER_auxCode1_bounds": "∀ {r : Nat} (hr : instLENat.le 6 r) {s : Real},   Real.instLE.le 1 s →     And       (Real.instLE.le (instHDiv.hDiv (ErrorProbConvexity.pGroupA r s) (instHPow.hPow 2 r))         (ErrorProbConvexity.avgSER (ErrorProbConvexity.auxCode1 r hr) s))       (Real.instLE.le (ErrorProbConvexity.avgSER (ErrorProbConvexity.auxCode1 r hr) s)         (instHAdd.hAdd           (instHAdd.hAdd (instHDiv.hDiv (ErrorProbConvexity.pGroupA r s) (instHPow.hPow 2 r))             (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHPow.hPow 2 r) 2))               (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow (instHPow.hPow 2 r) 2)) 8))))           (instHPow.hPow (instHPow.hPow 2 r) (-6))))",
+      "ErrorProbConvexity.avgBER_auxCode1Pow_bounds": "∀ {r : Nat} (hr : instLENat.le 6 r) {s : Real},   Real.instLE.le 1 s →     have m := instHPow.hPow 2 r;     have errAB :=       instHMul.hMul (instHPow.hPow m.cast 2) (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow m.cast 2)) 8));     And       (Real.instLE.le         (instHSub.hSub (instHDiv.hDiv (ErrorProbConvexity.pGroupA r s) (instHMul.hMul 4 (instHSub.hSub m.cast 1)))           errAB)         (ErrorProbConvexity.avgBER (ErrorProbConvexity.auxCode1Pow r hr) (ErrorProbConvexity.auxLabel1 r) s))       (Real.instLE.le         (ErrorProbConvexity.avgBER (ErrorProbConvexity.auxCode1Pow r hr) (ErrorProbConvexity.auxLabel1 r) s)         (instHAdd.hAdd           (instHAdd.hAdd (instHDiv.hDiv (ErrorProbConvexity.pGroupA r s) (instHMul.hMul 4 (instHSub.hSub m.cast 1)))             (instHMul.hMul 3 errAB))           (instHPow.hPow m.cast (-6))))",
+      "ErrorProbConvexity.pGroupA_three_tendsto": "Filter.Tendsto (fun r => ErrorProbConvexity.pGroupA r 3) Filter.atTop (nhds 1)",
+      "ErrorProbConvexity.pGroupA_five_tendsto": "Filter.Tendsto (fun r => ErrorProbConvexity.pGroupA r 5) Filter.atTop (nhds 0)",
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": "Exists fun N =>   Exists fun B =>     Exists fun C =>       Exists fun label =>         And (∀ (n : Nat), instLTNat.lt 0 (N n))           (And (∀ (n : Nat), instLTNat.lt 0 (B n))             (And (Filter.Tendsto (fun n => (N n).cast) Filter.atTop Filter.atTop)               (And                 (Filter.Tendsto (fun n => ErrorProbConvexity.codeRate (N n) (instHPow.hPow 2 (B n))) Filter.atTop                   (nhds (ErrorProbConvexity.awgnCapacity 1)))                 (And (Filter.Tendsto (fun n => ErrorProbConvexity.avgSER (C n) 1) Filter.atTop (nhds 0))                   (And (Filter.Tendsto (fun n => ErrorProbConvexity.avgBER (C n) (label n) 1) Filter.atTop (nhds 0))                     (And (∀ (n : Nat), Not (ConvexOn Real (Set.Ici 1) (ErrorProbConvexity.avgSER (C n))))                       (∀ (n : Nat), Not (ConvexOn Real (Set.Ici 1) (ErrorProbConvexity.avgBER (C n) (label n))))))))))",
+      "ErrorProbConvexity.aux2_energy_ok": "∀ {m : Nat},   instLENat.le 1024 m →     Real.instLE.le (instHMul.hMul 4 (instHPow.hPow (ErrorProbConvexity.uParam m) 2))       (instHDiv.hDiv (instHAdd.hAdd m 2).cast 2)",
+      "ErrorProbConvexity.normSq_auxWord2": "∀ {m : Nat},   instLENat.le 1024 m →     ∀ (idx : Fin (instHAdd.hAdd m 2)),       Eq (ErrorProbConvexity.normSq (ErrorProbConvexity.auxWord2 m idx)) (instHAdd.hAdd m 2).cast",
+      "ErrorProbConvexity.auxWord2_injective": "∀ {m : Nat}, instLENat.le 1024 m → Function.Injective (ErrorProbConvexity.auxWord2 m)",
+      "ErrorProbConvexity.distSq_auxWord2_01": "∀ (m : Nat),   Eq (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord2 m ⟨0, ⋯⟩) (ErrorProbConvexity.auxWord2 m ⟨1, ⋯⟩))     (instHMul.hMul 4 (instHPow.hPow (ErrorProbConvexity.uParam m) 2))",
+      "ErrorProbConvexity.distSq_auxWord2_pole_b": "∀ {m : Nat} {p k : Fin (instHAdd.hAdd m 2)},   Or (Eq p.val 0) (Eq p.val 1) →     instLENat.le 2 k.val →       Real.instLE.le (instHMul.hMul 5 (instHPow.hPow (ErrorProbConvexity.uParam m) 2))         (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord2 m p) (ErrorProbConvexity.auxWord2 m k))",
+      "ErrorProbConvexity.distSq_auxWord2_bb": "∀ {m : Nat} {k₁ k₂ : Fin (instHAdd.hAdd m 2)},   instLENat.le 2 k₁.val →     instLENat.le 2 k₂.val →       Ne k₁ k₂ →         Eq (ErrorProbConvexity.distSq (ErrorProbConvexity.auxWord2 m k₁) (ErrorProbConvexity.auxWord2 m k₂))           (instHMul.hMul 8 (instHPow.hPow (ErrorProbConvexity.uParam m) 2))",
+      "ErrorProbConvexity.serOf_auxCode2_le": "∀ {m : Nat} (hm : instLENat.le 1024 m) (i : Fin (instHAdd.hAdd m 2)) {s : Real},   Real.instLE.le 1 s →     Real.instLE.le (ErrorProbConvexity.serOf (ErrorProbConvexity.auxCode2 m hm) i s)       (instHMul.hMul 3 (instHPow.hPow m.cast (-1 / 4)))",
+      "ErrorProbConvexity.auxCode2_voronoi_1_iff": "∀ {m : Nat} (hm : instLENat.le 1024 m) (z : Fin (instHAdd.hAdd m 2) → Real) {s : Real},   Real.instLT.lt 0 s →     have D := (instHAdd.hAdd m 2).cast;     have u := ErrorProbConvexity.uParam m;     have delta :=       instHSub.hSub (instHSub.hSub D (instHMul.hMul 4 (instHPow.hPow u 2))).sqrt         (instHSub.hSub D (instHPow.hPow u 2)).sqrt;     Iff       (Set.instMembership.mem (ErrorProbConvexity.mlVoronoi (ErrorProbConvexity.auxCode2 m hm) ⟨1, ⋯⟩)         (ErrorProbConvexity.scaleAdd (ErrorProbConvexity.auxWord2 m ⟨0, ⋯⟩) z s))       (And (Real.instLT.lt (instHMul.hMul s.sqrt u) (z ⟨0, ⋯⟩))         (∀ (k : Fin (instHAdd.hAdd m 2)),           instLENat.le 2 k.val →             Real.instLT.lt               (instHAdd.hAdd                 (instHSub.hSub (instHSub.hSub (instHMul.hMul 2 (z k)) (instHMul.hMul (instHDiv.hDiv s.sqrt 2) u))                   (instHDiv.hDiv (instHMul.hMul s.sqrt (instHPow.hPow delta 2)) (instHMul.hMul 2 u)))                 (instHMul.hMul (instHDiv.hDiv delta u) (z ⟨1, ⋯⟩)))               (z ⟨0, ⋯⟩)))",
+      "ErrorProbConvexity.abs_delta_auxCode2_le": "∀ {m : Nat},   instLENat.le 1024 m →     Real.instLE.le       (abs         (instHSub.hSub           (instHSub.hSub (instHAdd.hAdd m 2).cast               (instHMul.hMul 4 (instHPow.hPow (ErrorProbConvexity.uParam m) 2))).sqrt           (instHSub.hSub (instHAdd.hAdd m 2).cast (instHPow.hPow (ErrorProbConvexity.uParam m) 2)).sqrt))       (instHDiv.hDiv (instHMul.hMul 3 (instHPow.hPow (ErrorProbConvexity.uParam m) 2)) m.cast.sqrt)",
+      "ErrorProbConvexity.one_sub_mul_le_pow": "∀ {x : Real},   Real.instLE.le 0 x →     Real.instLE.le x 1 →       ∀ (n : Nat), Real.instLE.le (instHSub.hSub 1 (instHMul.hMul n.cast x)) (instHPow.hPow (instHSub.hSub 1 x) n)",
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": "Exists fun N =>   Exists fun B =>     Exists fun C =>       Exists fun i₀ =>         Exists fun j₀ =>           And (∀ (n : Nat), instLTNat.lt 0 (N n))             (And (∀ (n : Nat), Ne (i₀ n) (j₀ n))               (And (Filter.Tendsto (fun n => (N n).cast) Filter.atTop Filter.atTop)                 (And                   (Filter.Tendsto (fun n => ErrorProbConvexity.codeRate (N n) (instHPow.hPow 2 (B n))) Filter.atTop                     (nhds (ErrorProbConvexity.awgnCapacity 1)))                   (And                     (∀ (ε : Real),                       Real.instLT.lt 0 ε →                         Exists fun n₀ =>                           ∀ (n : Nat),                             GE.ge n n₀ →                               ∀ (s : Real),                                 Real.instLE.le 1 s →                                   ∀ (i : Fin (instHPow.hPow 2 (B n))),                                     Real.instLT.lt (ErrorProbConvexity.serOf (C n) i s) ε)                     (And                       (∀ (n : Nat),                         Real.instLT.lt (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) 1)                           (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) (16 / 9)))                       (∀ (n : Nat), Not (ConvexOn Real (Set.Ici 1) (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n)))))))))"
+    },
+    "verify_axiom_queries_count": 138,
+    "trusted_definition_surface": [
+      "ErrorProbConvexity.EqualEnergyCode (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.EqualEnergyCode.codeword (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.EqualEnergyCode.mk (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.aOnlyWin (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.aOnlyWin._proof_1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxCode1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxCode1Pow (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxCode1Pow._proof_1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxCode2 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.auxCode2_voronoi_1_iff._proof_2 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.auxCode2_voronoi_1_iff._proof_4 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.auxLabel1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxWord1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxWord1._proof_1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxWord1._proof_2 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.auxWord2 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.auxWord2._proof_1 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.auxWord2._proof_2 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.avgBER (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.avgSER (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.awgnCapacity (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.awgnCapacity._proof_1 (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.bitEquiv (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._f (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._proof_5 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._proof_6 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._proof_7 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._proof_8 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv._proof_9 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv.match_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.bitEquiv.match_3 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.boolEquivFin2 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.boolEquivFin2._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.boolEquivFin2._proof_2 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.boolEquivFin2._proof_3 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.capTau (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.capTau._proof_1 (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.codeLaw (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.codeRate (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.concatVec (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.distSq (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.distSq_auxWord1_AA_lt_iff._proof_1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.distSq_auxWord2_01._proof_2 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.distSq_auxWord2_01._proof_4 (ErrorProbConvexity.Construction2)",
+      "ErrorProbConvexity.dot (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.energyOneError (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.finCastEquiv (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.finCastEquiv._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.finCastEquiv._proof_2 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.gaussTail (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.goodNoise (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.goodNoise._proof_1 (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.goodNoise._proof_2 (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.goodNoise_competitor_implies_cap._proof_2 (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.hammingDist (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.householderToUnit (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_1 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_11 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_12 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_2 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_3 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_4 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.householderToUnit._proof_5 (ErrorProbConvexity.GaussianTools)",
+      "ErrorProbConvexity.mlVoronoi (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.normSq (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.normToSphere (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.pGroupA (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.pGroupA._proof_1 (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.pep (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.prodCode (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodCode._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodCode._proof_2 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodCodePow (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodCodePow._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodLabel (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.prodLabel._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.rawCode (ErrorProbConvexity.SphericalCode)",
+      "ErrorProbConvexity.reindexCode (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.reindexCode._proof_1 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.reindexCode._proof_2 (ErrorProbConvexity.ProductDecoding)",
+      "ErrorProbConvexity.scaleAdd (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.serOf (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.stdGauss (ErrorProbConvexity.Defs)",
+      "ErrorProbConvexity.uParam (ErrorProbConvexity.Construction1)",
+      "ErrorProbConvexity.uParam._proof_1 (ErrorProbConvexity.Construction1)"
+    ],
+    "custom_definition_count": 85,
+    "spec_comparator_checked": 22,
+    "spec_comparator_theorems_checked": 6,
+    "spec_comparator_definitions_checked": 16,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": "∀ (N : ℕ), 0 < N → ∀ (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici ↑N) (ErrorProbConvexity.energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f",
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": "∀ {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M), AntitoneOn (ErrorProbConvexity.serOf C i) (Set.Ioi 0)",
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": "∀ {f : ℝ → ℝ} {a B : ℝ}, ConvexOn ℝ (Set.Ici a) f → (∀ x ∈ Set.Ici a, f x ≤ B) → AntitoneOn f (Set.Ici a)",
+      "ErrorProbConvexity.spherical_capacity_code_exists": "∃ (L₀ : ℕ),\n  ∀ (L : ℕ),\n    L₀ ≤ L →\n      have k := ⌊↑L / 2 - ↑L ^ (7 / 8)⌋₊;\n      ∃ (C : ErrorProbConvexity.EqualEnergyCode L (2 ^ k)), ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ k)), ErrorProbConvexity.serOf C i s ≤ Real.exp (-√↑L / 32)",
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (label : (n : ℕ) → Fin (2 ^ B n) ≃ (Fin (B n) → Bool)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), 0 < B n) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(N n)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgSER (C n) 1) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgBER (C n) (label n) 1) Filter.atTop (nhds 0) ∧ (∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgSER (C n))) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgBER (C n) (label n))",
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (i₀ : (n : ℕ) → Fin (2 ^ B n)) (j₀ : (n : ℕ) → Fin (2 ^ B n)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), i₀ n ≠ j₀ n) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(N n)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (n₀ : ℕ), ∀ n ≥ n₀, ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ B n)), ErrorProbConvexity.serOf (C n) i s < ε) ∧ (∀ (n : ℕ), ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) 1 < ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) (16 / 9)) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n))"
+    },
+    "statement_sha256": {
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": "ee0436632c442416705f440b315ebaef91017ee5c778eb5204d352404a28ad00",
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": "e20798b54aa4d1b307d52390fa3b6338a9edc59550ccd4fe874bf029f87cf63f",
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": "a9537fde674e1a9e4876759e3909933280d1a33780997f13009a81b7c5229a54",
+      "ErrorProbConvexity.spherical_capacity_code_exists": "0e4f581687b4d6a7bdaa0a95a0e3f62dd9c041886545638f6e1529385b5f317e",
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": "a3109acbbb5996f1aa95516f179f4c5e159fa1183d8e311df448a991bd539001",
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": "38a7afcb7cdb8fe2a2a4f47847c3461ec199ef0adffebc534147d470145112d3"
+    },
+    "binders": {
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": 3,
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": 4,
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": 5,
+      "ErrorProbConvexity.spherical_capacity_code_exists": 0,
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": 0,
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": 0
+    },
+    "witness_coverage": {
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": "required",
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": "required",
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": "required",
+      "ErrorProbConvexity.spherical_capacity_code_exists": "inapplicable",
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": "inapplicable",
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": "inapplicable"
+    },
+    "nonvacuity": {
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": "∃ (N : ℕ) (_ : 0 < N) (f : ℝ → ℝ), True",
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": "∃ (N : ℕ) (M : ℕ) (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M), True",
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": "∃ (f : ℝ → ℝ) (a : ℝ) (B : ℝ) (_ : ConvexOn ℝ (Set.Ici a) f) (_ : ∀ x ∈ Set.Ici a, f x ≤ B), True",
+      "ErrorProbConvexity.spherical_capacity_code_exists": "True",
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": "True",
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": "True"
+    },
+    "witnesses": {
+      "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove": [
+        "ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous"
+      ],
+      "ErrorProbConvexity.convexOn_snr_rescaling_iff": [
+        "ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous"
+      ],
+      "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity": [],
+      "ErrorProbConvexity.refutation_max_error_pep_convexity": [],
+      "ErrorProbConvexity.serOf_antitoneOn_Ioi": [
+        "ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous"
+      ],
+      "ErrorProbConvexity.spherical_capacity_code_exists": []
+    },
+    "surface": [
+      "ErrorProbConvexity.energyOneError",
+      "ErrorProbConvexity.serOf",
+      "ErrorProbConvexity.EqualEnergyCode",
+      "ErrorProbConvexity.EqualEnergyCode.mk",
+      "ErrorProbConvexity.normSq",
+      "ErrorProbConvexity.scaleAdd",
+      "ErrorProbConvexity.mlVoronoi",
+      "ErrorProbConvexity.distSq",
+      "ErrorProbConvexity.stdGauss",
+      "ErrorProbConvexity.avgBER",
+      "ErrorProbConvexity.pep",
+      "ErrorProbConvexity.hammingDist",
+      "ErrorProbConvexity.avgSER",
+      "ErrorProbConvexity.awgnCapacity",
+      "ErrorProbConvexity.codeRate"
+    ],
+    "domain_model_surface": [
+      "ErrorProbConvexity.energyOneError",
+      "ErrorProbConvexity.serOf",
+      "ErrorProbConvexity.EqualEnergyCode",
+      "ErrorProbConvexity.normSq",
+      "ErrorProbConvexity.scaleAdd",
+      "ErrorProbConvexity.mlVoronoi",
+      "ErrorProbConvexity.distSq",
+      "ErrorProbConvexity.stdGauss",
+      "ErrorProbConvexity.avgBER",
+      "ErrorProbConvexity.pep",
+      "ErrorProbConvexity.hammingDist",
+      "ErrorProbConvexity.avgSER",
+      "ErrorProbConvexity.awgnCapacity",
+      "ErrorProbConvexity.codeRate"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.avgBER",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.avgSER",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.awgnCapacity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.awgnCapacity",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.codeRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.codeRate",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.energyOneError",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.pep",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.refutation_max_error_pep_convexity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.scaleAdd",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.scaleAdd",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.serOf",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.normSq",
+          "ErrorProbConvexity.EqualEnergyCode.codeword"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_auxCode1_exists",
+        "statement": "∃ (C : ErrorProbConvexity.EqualEnergyCode (2 ^ 6 * 2 ^ 6 + 1) (2 ^ 6 * 2 ^ 6)), ∀ (i : Fin (2 ^ 6 * 2 ^ 6)), ErrorProbConvexity.normSq (C.codeword i) = ↑(2 ^ 6 * 2 ^ 6 + 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.energyOneError"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_convex_unbounded_not_antitone",
+        "statement": "ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.energyOneError 1 fun (x : ℝ) => x) ∧ ¬AntitoneOn (ErrorProbConvexity.energyOneError 1 fun (x : ℝ) => x) (Set.Ici 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.avgSER",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_avgSER_zero",
+        "statement": "ErrorProbConvexity.avgSER ErrorProbConvexity.Sanity.antipodalCode 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.pep",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_pep_cross_zero",
+        "statement": "ErrorProbConvexity.pep ErrorProbConvexity.Sanity.antipodalCode 0 1 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.energyOneError"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_rescaling_fails_at_zero",
+        "statement": "∃ (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici ↑0) (ErrorProbConvexity.energyOneError 0 f) ∧ ¬ConvexOn ℝ (Set.Ici 1) f"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.mlVoronoi",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_neg",
+        "statement": "(fun (x : Fin 1) => -1) ∈ ErrorProbConvexity.mlVoronoi ErrorProbConvexity.Sanity.antipodalCode 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.pep"
+        ],
+        "name": "ErrorProbConvexity.Sanity.refutation_max_error_pep_convexity_nonvacuous",
+        "statement": "∃ (N : ℕ) (B : ℕ) (C : ErrorProbConvexity.EqualEnergyCode N (2 ^ B)) (i₀ : Fin (2 ^ B)) (j₀ : Fin (2 ^ B)), 0 < N ∧ i₀ ≠ j₀ ∧ ErrorProbConvexity.pep C i₀ j₀ 1 < ErrorProbConvexity.pep C i₀ j₀ (16 / 9) ∧ ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.pep C i₀ j₀) ∧ True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.serOf"
+        ],
+        "name": "ErrorProbConvexity.Sanity.spherical_capacity_code_exists_nonvacuous",
+        "statement": "∃ (L : ℕ) (_ : 0 < L) (C : ErrorProbConvexity.EqualEnergyCode L (2 ^ ⌊↑L / 2 - ↑L ^ (7 / 8)⌋₊)), (∀ (i : Fin (2 ^ ⌊↑L / 2 - ↑L ^ (7 / 8)⌋₊)), ErrorProbConvexity.serOf C i 1 ≤ Real.exp (-√↑L / 32)) ∧ True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.stdGauss"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_stdGauss_univ",
+        "statement": "(ErrorProbConvexity.stdGauss 1) Set.univ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.scaleAdd"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_scaleAdd_one",
+        "statement": "ErrorProbConvexity.scaleAdd (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 2) 1 ≠ fun (x : Fin 1) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.hammingDist"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_hammingDist_diff",
+        "statement": "(ErrorProbConvexity.hammingDist (fun (x : Fin 1) => false) fun (x : Fin 1) => true) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.normSq",
+          "ErrorProbConvexity.EqualEnergyCode.codeword"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_auxCode2_exists",
+        "statement": "∃ (C : ErrorProbConvexity.EqualEnergyCode (1024 + 2) (1024 + 2)), ∀ (i : Fin (1024 + 2)), ErrorProbConvexity.normSq (C.codeword i) = ↑(1024 + 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.avgBER",
+          "ErrorProbConvexity.Sanity.antipodalCode",
+          "ErrorProbConvexity.Sanity.antipodalLabel"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_avgBER_zero",
+        "statement": "ErrorProbConvexity.avgBER ErrorProbConvexity.Sanity.antipodalCode ErrorProbConvexity.Sanity.antipodalLabel 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.serOf",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_serOf_zero",
+        "statement": "ErrorProbConvexity.serOf ErrorProbConvexity.Sanity.antipodalCode 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.serOf",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_serOf_zero",
+        "statement": "ErrorProbConvexity.serOf ErrorProbConvexity.Sanity.antipodalCode 0 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.dot"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_dot_ones",
+        "statement": "(ErrorProbConvexity.dot (fun (x : Fin 1) => 1) fun (x : Fin 1) => 1) = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.mlVoronoi",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_mlVoronoi_origin",
+        "statement": "(fun (x : Fin 1) => 0) ∉ ErrorProbConvexity.mlVoronoi ErrorProbConvexity.Sanity.antipodalCode 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.distSq"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_distSq_antipodal",
+        "statement": "(ErrorProbConvexity.distSq (fun (x : Fin 1) => 1) fun (x : Fin 1) => -1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.energyOneError"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_energyOneError_linear",
+        "statement": "ErrorProbConvexity.energyOneError 2 (fun (x : ℝ) => x) 4 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.codeRate"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_codeRate_pow2",
+        "statement": "ErrorProbConvexity.codeRate 1 (2 ^ 1) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.codeRate",
+          "ErrorProbConvexity.awgnCapacity"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_trivial_code_below_capacity",
+        "statement": "∀ (N : ℕ), ErrorProbConvexity.codeRate N 1 < ErrorProbConvexity.awgnCapacity 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.awgnCapacity"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_awgnCapacity_one",
+        "statement": "ErrorProbConvexity.awgnCapacity 1 = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.codeRate"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_codeRate_pow2",
+        "statement": "∀ (N k : ℕ), ErrorProbConvexity.codeRate N (2 ^ k) = ↑k / ↑N"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.avgSER",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_avgSER_zero",
+        "statement": "ErrorProbConvexity.avgSER ErrorProbConvexity.Sanity.antipodalCode 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous",
+        "statement": "∃ (N : ℕ) (_ : 0 < N) (f : ℝ → ℝ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.dot"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_dot_zero",
+        "statement": "(ErrorProbConvexity.dot (fun (x : Fin 1) => 1) fun (x : Fin 1) => 0) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous",
+        "statement": "∃ (f : ℝ → ℝ) (a : ℝ) (B : ℝ) (_ : ConvexOn ℝ (Set.Ici a) f) (_ : ∀ x ∈ Set.Ici a, f x ≤ B), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.scaleAdd"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_scaleAdd_one",
+        "statement": "ErrorProbConvexity.scaleAdd (fun (x : Fin 1) => 1) (fun (x : Fin 1) => 2) 1 = fun (x : Fin 1) => 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous",
+        "statement": "∃ (N : ℕ) (M : ℕ) (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.energyOneError"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_energyOneError_linear",
+        "statement": "ErrorProbConvexity.energyOneError 2 (fun (x : ℝ) => x) 4 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.normSq"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_zero_not_equal_energy_dim1",
+        "statement": "(ErrorProbConvexity.normSq fun (x : Fin 1) => 0) ≠ ↑1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.avgSER",
+          "ErrorProbConvexity.avgBER"
+        ],
+        "name": "ErrorProbConvexity.Sanity.refutation_avg_ser_and_ber_convexity_nonvacuous",
+        "statement": "∃ (N : ℕ) (B : ℕ) (C : ErrorProbConvexity.EqualEnergyCode N (2 ^ B)) (label : Fin (2 ^ B) ≃ (Fin B → Bool)), 0 < N ∧ 0 < B ∧ ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgSER C) ∧ ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgBER C label) ∧ True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.mlVoronoi",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_origin_not_in_antipodal_voronoi",
+        "statement": "(fun (x : Fin 1) => 0) ∉ ErrorProbConvexity.mlVoronoi ErrorProbConvexity.Sanity.antipodalCode 0 ∧ (fun (x : Fin 1) => 0) ∉ ErrorProbConvexity.mlVoronoi ErrorProbConvexity.Sanity.antipodalCode 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.awgnCapacity"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_awgnCapacity_one",
+        "statement": "ErrorProbConvexity.awgnCapacity 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.energyOneError"
+        ],
+        "name": "ErrorProbConvexity.Sanity.neg_bounded_nonconvex_not_antitone",
+        "statement": "(∀ x ∈ Set.Ici 1, ErrorProbConvexity.energyOneError 1 (fun (t : ℝ) => -1 / t) x ≤ 0) ∧ ¬AntitoneOn (ErrorProbConvexity.energyOneError 1 fun (t : ℝ) => -1 / t) (Set.Ici 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.hammingDist"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_hammingDist_same",
+        "statement": "(ErrorProbConvexity.hammingDist (fun (x : Fin 1) => false) fun (x : Fin 1) => false) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.distSq"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_distSq_antipodal",
+        "statement": "(ErrorProbConvexity.distSq (fun (x : Fin 1) => 1) fun (x : Fin 1) => -1) = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.pep",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_pos_pep_self_zero",
+        "statement": "ErrorProbConvexity.pep ErrorProbConvexity.Sanity.antipodalCode 0 0 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ErrorProbConvexity.mlVoronoi",
+          "ErrorProbConvexity.Sanity.antipodalCode"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_pos",
+        "statement": "(fun (x : Fin 1) => 1) ∈ ErrorProbConvexity.mlVoronoi ErrorProbConvexity.Sanity.antipodalCode 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.avgBER",
+          "ErrorProbConvexity.Sanity.antipodalCode",
+          "ErrorProbConvexity.Sanity.antipodalLabel"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_avgBER_zero",
+        "statement": "ErrorProbConvexity.avgBER ErrorProbConvexity.Sanity.antipodalCode ErrorProbConvexity.Sanity.antipodalLabel 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.stdGauss"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_stdGauss_empty",
+        "statement": "(ErrorProbConvexity.stdGauss 1) ∅ ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ErrorProbConvexity.EqualEnergyCode",
+          "ErrorProbConvexity.EqualEnergyCode.codeword"
+        ],
+        "name": "ErrorProbConvexity.Sanity.sanity_neg_equalEnergyCode_distinct",
+        "statement": "¬∃ (C : ErrorProbConvexity.EqualEnergyCode 1 2), C.codeword 0 = C.codeword 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ErrorProbConvexity.Sanity.neg_bounded_nonconvex_not_antitone",
+        "ErrorProbConvexity.Sanity.neg_convex_unbounded_not_antitone",
+        "ErrorProbConvexity.Sanity.neg_origin_not_in_antipodal_voronoi",
+        "ErrorProbConvexity.Sanity.neg_rescaling_fails_at_zero",
+        "ErrorProbConvexity.Sanity.neg_trivial_code_below_capacity",
+        "ErrorProbConvexity.Sanity.refutation_avg_ser_and_ber_convexity_nonvacuous",
+        "ErrorProbConvexity.Sanity.refutation_max_error_pep_convexity_nonvacuous",
+        "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_neg",
+        "ErrorProbConvexity.Sanity.sanity_antipodal_voronoi_pos",
+        "ErrorProbConvexity.Sanity.sanity_auxCode1_exists",
+        "ErrorProbConvexity.Sanity.sanity_auxCode2_exists",
+        "ErrorProbConvexity.Sanity.sanity_awgnCapacity_one",
+        "ErrorProbConvexity.Sanity.sanity_codeRate_pow2",
+        "ErrorProbConvexity.Sanity.sanity_pos_avgBER_zero",
+        "ErrorProbConvexity.Sanity.sanity_pos_avgSER_zero",
+        "ErrorProbConvexity.Sanity.sanity_pos_distSq_antipodal",
+        "ErrorProbConvexity.Sanity.sanity_pos_energyOneError_linear",
+        "ErrorProbConvexity.Sanity.sanity_pos_hammingDist_diff",
+        "ErrorProbConvexity.Sanity.sanity_pos_pep_self_zero",
+        "ErrorProbConvexity.Sanity.sanity_pos_scaleAdd_one",
+        "ErrorProbConvexity.Sanity.sanity_pos_serOf_zero",
+        "ErrorProbConvexity.Sanity.sanity_pos_stdGauss_univ",
+        "ErrorProbConvexity.Sanity.spherical_capacity_code_exists_nonvacuous"
+      ],
+      "negative": [
+        "ErrorProbConvexity.Sanity.neg_zero_not_equal_energy_dim1",
+        "ErrorProbConvexity.Sanity.sanity_neg_avgBER_zero",
+        "ErrorProbConvexity.Sanity.sanity_neg_avgSER_zero",
+        "ErrorProbConvexity.Sanity.sanity_neg_awgnCapacity_one",
+        "ErrorProbConvexity.Sanity.sanity_neg_codeRate_pow2",
+        "ErrorProbConvexity.Sanity.sanity_neg_distSq_antipodal",
+        "ErrorProbConvexity.Sanity.sanity_neg_energyOneError_linear",
+        "ErrorProbConvexity.Sanity.sanity_neg_equalEnergyCode_distinct",
+        "ErrorProbConvexity.Sanity.sanity_neg_hammingDist_same",
+        "ErrorProbConvexity.Sanity.sanity_neg_mlVoronoi_origin",
+        "ErrorProbConvexity.Sanity.sanity_neg_pep_cross_zero",
+        "ErrorProbConvexity.Sanity.sanity_neg_scaleAdd_one",
+        "ErrorProbConvexity.Sanity.sanity_neg_serOf_zero",
+        "ErrorProbConvexity.Sanity.sanity_neg_stdGauss_empty"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "c37b788615fcc567e5bf8e5dc84b854f6c1e1e1f5ba04b68e14ff4d27a59483a",
+      "reader_sha256": "3abfc0983f88f5097551214581256bdd8a46328e84bb35872adc060307b88cb2",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

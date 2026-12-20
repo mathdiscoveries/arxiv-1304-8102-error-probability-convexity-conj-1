@@ -1,0 +1,315 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "codeword",
+              "type": "Fin M → Fin N → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "injective",
+              "type": "Function.Injective codeword"
+            },
+            {
+              "binder": "explicit",
+              "name": "energy",
+              "type": "∀ (i : Fin M), ErrorProbConvexity.normSq (codeword i) = ↑N",
+              "type_typed": "∀ (i : Fin M), ErrorProbConvexity.normSq (codeword i) = (↑N : ℝ)"
+            }
+          ],
+          "name": "ErrorProbConvexity.EqualEnergyCode.mk",
+          "type": "{N M : ℕ} →\n  (codeword : Fin M → Fin N → ℝ) →\n    Function.Injective codeword →\n      (∀ (i : Fin M), ErrorProbConvexity.normSq (codeword i) = ↑N) → ErrorProbConvexity.EqualEnergyCode N M"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "codeword",
+          "projection": "ErrorProbConvexity.EqualEnergyCode.codeword",
+          "type": "Fin M → Fin N → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "injective",
+          "projection": "ErrorProbConvexity.EqualEnergyCode.injective",
+          "type": "Function.Injective codeword"
+        },
+        {
+          "binder": "explicit",
+          "name": "energy",
+          "projection": "ErrorProbConvexity.EqualEnergyCode.energy",
+          "type": "∀ (i : Fin M), ErrorProbConvexity.normSq (codeword i) = ↑N",
+          "type_typed": "∀ (i : Fin M), ErrorProbConvexity.normSq (codeword i) = (↑N : ℝ)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ErrorProbConvexity.EqualEnergyCode",
+      "type": "ℕ → ℕ → Type"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ErrorProbConvexity.avgBER",
+      "type": "{N M B : ℕ} → ErrorProbConvexity.EqualEnergyCode N M → Fin M ≃ (Fin B → Bool) → ℝ → ℝ",
+      "value": "fun {N M B : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (label : Fin M ≃ (Fin B → Bool)) (s : ℝ) =>\n  1 / (↑M * ↑B) *\n    ∑ i : Fin M, ∑ j : Fin M, ↑(ErrorProbConvexity.hammingDist (label i) (label j)) * ErrorProbConvexity.pep C i j s",
+      "value_typed": "fun {N M B : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (label : Fin M ≃ (Fin B → Bool)) (s : ℝ) =>\n  1 / ((↑M : ℝ) * (↑B : ℝ)) *\n    ∑ i : Fin M,\n      ∑ j : Fin M,\n        (↑(ErrorProbConvexity.hammingDist ((label : Fin M → Fin B → Bool) i) ((label : Fin M → Fin B → Bool) j)) : ℝ) *\n          ErrorProbConvexity.pep C i j s"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ErrorProbConvexity.avgSER",
+      "type": "{N M : ℕ} → ErrorProbConvexity.EqualEnergyCode N M → ℝ → ℝ",
+      "value": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (s : ℝ) =>\n  1 / ↑M * ∑ i : Fin M, ErrorProbConvexity.serOf C i s",
+      "value_typed": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (s : ℝ) =>\n  1 / (↑M : ℝ) * ∑ i : Fin M, ErrorProbConvexity.serOf C i s"
+    },
+    {
+      "equations": [
+        {
+          "name": "ErrorProbConvexity.awgnCapacity.eq_1",
+          "statement": "∀ (s : ℝ), ErrorProbConvexity.awgnCapacity s = 1 / 2 * Real.log (1 + s) / Real.log 2"
+        }
+      ],
+      "kind": "def",
+      "name": "ErrorProbConvexity.awgnCapacity",
+      "type": "ℝ → ℝ",
+      "value": "fun (s : ℝ) => 1 / 2 * Real.log (1 + s) / Real.log 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ErrorProbConvexity.codeRate",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (N M : ℕ) => Real.log ↑M / (↑N * Real.log 2)",
+      "value_typed": "fun (N M : ℕ) => Real.log (↑M : ℝ) / ((↑N : ℝ) * Real.log 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.distSq",
+      "type": "{N : ℕ} → (Fin N → ℝ) → (Fin N → ℝ) → ℝ",
+      "value": "fun {N : ℕ} (x y : Fin N → ℝ) => ∑ i : Fin N, (x i - y i) ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ErrorProbConvexity.energyOneError",
+      "type": "ℕ → (ℝ → ℝ) → ℝ → ℝ",
+      "value": "fun (N : ℕ) (f : ℝ → ℝ) (γ : ℝ) => f (γ / ↑N)",
+      "value_typed": "fun (N : ℕ) (f : ℝ → ℝ) (γ : ℝ) => f (γ / (↑N : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.hammingDist",
+      "type": "{B : ℕ} → (Fin B → Bool) → (Fin B → Bool) → ℕ",
+      "value": "fun {B : ℕ} (a b : Fin B → Bool) => {t : Fin B | a t ≠ b t}.card"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.mlVoronoi",
+      "type": "{N M : ℕ} → ErrorProbConvexity.EqualEnergyCode N M → Fin M → Set (Fin N → ℝ)",
+      "value": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (j : Fin M) =>\n  {y : Fin N → ℝ |\n    ∀ (k : Fin M), k ≠ j → ErrorProbConvexity.distSq y (C.codeword j) < ErrorProbConvexity.distSq y (C.codeword k)}"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.normSq",
+      "type": "{N : ℕ} → (Fin N → ℝ) → ℝ",
+      "value": "fun {N : ℕ} (x : Fin N → ℝ) => ∑ i : Fin N, x i ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.pep",
+      "type": "{N M : ℕ} → ErrorProbConvexity.EqualEnergyCode N M → Fin M → Fin M → ℝ → ℝ",
+      "value": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i j : Fin M) (s : ℝ) =>\n  ((ErrorProbConvexity.stdGauss N)\n      {z : Fin N → ℝ | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∈ ErrorProbConvexity.mlVoronoi C j}).toReal",
+      "value_typed": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i j : Fin M) (s : ℝ) =>\n  ((ErrorProbConvexity.stdGauss N : Set (Fin N → ℝ) → ENNReal)\n      {z : Fin N → ℝ | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∈ ErrorProbConvexity.mlVoronoi C j}).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.scaleAdd",
+      "type": "{N : ℕ} → (Fin N → ℝ) → (Fin N → ℝ) → ℝ → Fin N → ℝ",
+      "value": "fun {N : ℕ} (x z : Fin N → ℝ) (s : ℝ) (i : Fin N) => x i + z i / √s"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.serOf",
+      "type": "{N M : ℕ} → ErrorProbConvexity.EqualEnergyCode N M → Fin M → ℝ → ℝ",
+      "value": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) (s : ℝ) =>\n  ((ErrorProbConvexity.stdGauss N)\n      {z : Fin N → ℝ | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∉ ErrorProbConvexity.mlVoronoi C i}).toReal",
+      "value_typed": "fun {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M) (s : ℝ) =>\n  ((ErrorProbConvexity.stdGauss N : Set (Fin N → ℝ) → ENNReal)\n      {z : Fin N → ℝ | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∉ ErrorProbConvexity.mlVoronoi C i}).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "ErrorProbConvexity.stdGauss",
+      "type": "(N : ℕ) → MeasureTheory.Measure (Fin N → ℝ)",
+      "value": "fun (N : ℕ) => MeasureTheory.Measure.pi fun (x : Fin N) => ProbabilityTheory.gaussianReal 0 1"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ErrorProbConvexity.avgBER",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.avgSER",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.awgnCapacity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.awgnCapacity",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErrorProbConvexity.codeRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.codeRate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErrorProbConvexity.energyOneError",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.pep",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErrorProbConvexity.refutation_max_error_pep_convexity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.scaleAdd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.scaleAdd",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErrorProbConvexity.serOf",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove",
+      "statement": "∀ {f : ℝ → ℝ} {a B : ℝ}, ConvexOn ℝ (Set.Ici a) f → (∀ x ∈ Set.Ici a, f x ≤ B) → AntitoneOn f (Set.Ici a)",
+      "statement_sha256": "a9537fde674e1a9e4876759e3909933280d1a33780997f13009a81b7c5229a54"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ErrorProbConvexity.convexOn_snr_rescaling_iff",
+      "statement": "∀ (N : ℕ), 0 < N → ∀ (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici ↑N) (ErrorProbConvexity.energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f",
+      "statement_sha256": "ee0436632c442416705f440b315ebaef91017ee5c778eb5204d352404a28ad00",
+      "statement_typed": "∀ (N : ℕ), 0 < N → ∀ (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici (↑N : ℝ)) (ErrorProbConvexity.energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity",
+      "statement": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (label : (n : ℕ) → Fin (2 ^ B n) ≃ (Fin (B n) → Bool)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), 0 < B n) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(N n)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgSER (C n) 1) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgBER (C n) (label n) 1) Filter.atTop (nhds 0) ∧ (∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgSER (C n))) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgBER (C n) (label n))",
+      "statement_sha256": "a3109acbbb5996f1aa95516f179f4c5e159fa1183d8e311df448a991bd539001",
+      "statement_typed": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (label : (n : ℕ) → Fin (2 ^ B n) ≃ (Fin (B n) → Bool)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), 0 < B n) ∧ Filter.Tendsto (fun (n : ℕ) => (↑(N n) : ℝ)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgSER (C n) 1) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.avgBER (C n) (label n) 1) Filter.atTop (nhds 0) ∧ (∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgSER (C n))) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgBER (C n) (label n))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ErrorProbConvexity.refutation_max_error_pep_convexity",
+      "statement": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (i₀ : (n : ℕ) → Fin (2 ^ B n)) (j₀ : (n : ℕ) → Fin (2 ^ B n)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), i₀ n ≠ j₀ n) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(N n)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (n₀ : ℕ), ∀ n ≥ n₀, ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ B n)), ErrorProbConvexity.serOf (C n) i s < ε) ∧ (∀ (n : ℕ), ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) 1 < ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) (16 / 9)) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n))",
+      "statement_sha256": "38a7afcb7cdb8fe2a2a4f47847c3461ec199ef0adffebc534147d470145112d3",
+      "statement_typed": "∃ (N : ℕ → ℕ) (B : ℕ → ℕ) (C : (n : ℕ) → ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n)) (i₀ : (n : ℕ) → Fin (2 ^ B n)) (j₀ : (n : ℕ) → Fin (2 ^ B n)), (∀ (n : ℕ), 0 < N n) ∧ (∀ (n : ℕ), i₀ n ≠ j₀ n) ∧ Filter.Tendsto (fun (n : ℕ) => (↑(N n) : ℝ)) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => ErrorProbConvexity.codeRate (N n) (2 ^ B n)) Filter.atTop (nhds (ErrorProbConvexity.awgnCapacity 1)) ∧ (∀ (ε : ℝ), 0 < ε → ∃ (n₀ : ℕ), ∀ n ≥ n₀, ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ B n)), ErrorProbConvexity.serOf (C n) i s < ε) ∧ (∀ (n : ℕ), ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) 1 < ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) (16 / 9)) ∧ ∀ (n : ℕ), ¬ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n))"
+    },
+    {
+      "name": "ErrorProbConvexity.serOf_antitoneOn_Ioi",
+      "statement": "∀ {N M : ℕ} (C : ErrorProbConvexity.EqualEnergyCode N M) (i : Fin M), AntitoneOn (ErrorProbConvexity.serOf C i) (Set.Ioi 0)",
+      "statement_sha256": "e20798b54aa4d1b307d52390fa3b6338a9edc59550ccd4fe874bf029f87cf63f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ErrorProbConvexity.spherical_capacity_code_exists",
+      "statement": "∃ (L₀ : ℕ),\n  ∀ (L : ℕ),\n    L₀ ≤ L →\n      have k := ⌊↑L / 2 - ↑L ^ (7 / 8)⌋₊;\n      ∃ (C : ErrorProbConvexity.EqualEnergyCode L (2 ^ k)), ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ k)), ErrorProbConvexity.serOf C i s ≤ Real.exp (-√↑L / 32)",
+      "statement_sha256": "0e4f581687b4d6a7bdaa0a95a0e3f62dd9c041886545638f6e1529385b5f317e",
+      "statement_typed": "∃ (L₀ : ℕ),\n  ∀ (L : ℕ),\n    L₀ ≤ L →\n      have k := ⌊(↑L : ℝ) / 2 - (↑L : ℝ) ^ (7 / 8)⌋₊;\n      ∃ (C : ErrorProbConvexity.EqualEnergyCode L (2 ^ k)), ∀ (s : ℝ), 1 ≤ s → ∀ (i : Fin (2 ^ k)), ErrorProbConvexity.serOf C i s ≤ Real.exp (-√(↑L : ℝ) / 32)"
+    }
+  ]
+}

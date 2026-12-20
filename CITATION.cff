@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+title: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: "Apache-2.0"
+url: "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"

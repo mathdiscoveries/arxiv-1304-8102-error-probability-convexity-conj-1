@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
+  description: "Loyka, Kostina, and Gagnon (arXiv:1304.8102v1, Section IV, Conjecture 1) conjectured that every capacity-achieving code over a real AWGN channel with uniform messages and minimum-distance (ML) decoding has convex error rates at and above its design SNR. This pure-kernel Lean 4 package proves all 6 compared theorems refuting Conjecture 1 at unit per-use design SNR s = 1 (equivalent to average unit energy SNR gamma = N s): SNR rescaling equivalence, radial-nesting monotonicity of individual SER, non-increasingness of bounded-above convex functions on [a, infinity), random-coding existence of capacity-achieving spherical codes with maximal error at most exp(-sqrt(L)/32), Construction 1 proving existence of equal-energy codes refuting average SER and BER convexity under vanishing average error (proved using Cartesian-product witnesses and midpoint violation at s in {1, 3, 5}), and Construction 2 proving existence of equal-energy codes refuting decoded-pair PEP convexity under uniformly vanishing maximal error via strict increase from s = 1 to s = 16/9. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.IT", "math.IT", "math.PR"]
+  msc2020: ["94A24", "94B65", "60E15"]
+
+sources:
+  - title: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+    relationship: other
+    author_endorsement: participated
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On Convexity of Error Rates in Digital Communications"
+    authors:
+      - "Sergey Loyka"
+      - "Victoria Kostina"
+      - "Francois Gagnon"
+    id: "https://doi.org/10.1109/TIT.2013.2267772"
+    type: paper
+    location: "IEEE Trans. Inf. Theory 59(10):6501-6516 (Oct. 2013); arXiv:1304.8102"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1304.8102v1 (eqs. (3)-(9), Section IV, Theorem 9, and Conjecture 1, pp. 21-22 read directly). Published in IEEE Trans. Inf. Theory 59(10):6501-6516, Oct. 2013."
+  - title: "Error Rates of Capacity-Achieving Codes Are Convex"
+    authors:
+      - "Sergey Loyka"
+      - "Francois Gagnon"
+      - "Victoria Kostina"
+    id: "https://doi.org/10.1109/ISIT.2010.5513337"
+    type: paper
+    location: "Proc. IEEE ISIT 2010, pp. 325-329; arXiv:1004.2683"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1004.2683v1 (Section V earlier statement of Conjecture 1, Theorems 3-4, read directly). Proc. IEEE ISIT 2010, pp. 325-329."
+  - title: "Error Rates of the Maximum-Likelihood Detector for Arbitrary Constellations: Convex/Concave Behavior and Applications"
+    authors:
+      - "Sergey Loyka"
+      - "Victoria Kostina"
+      - "Francois Gagnon"
+    id: "https://doi.org/10.1109/TIT.2010.2040965"
+    type: paper
+    location: "IEEE Trans. Inf. Theory 56(4):1948-1960 (Apr. 2010); arXiv:0911.3921"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:0911.3921v1 (Sections I-III, Theorems 1-4, Footnote 7 on decoded-pair PEP, read directly). IEEE Trans. Inf. Theory 56(4):1948-1960, Apr. 2010."
+  - title: "A Representation for the Symbol Error Rate Using Completely Monotone Functions"
+    authors:
+      - "Adithya Rajan"
+      - "Cihan Tepedelenlioglu"
+    id: "https://doi.org/10.1109/TIT.2013.2243801"
+    type: paper
+    location: "IEEE Trans. Inf. Theory 59(6):3922-3931 (June 2013); arXiv:1206.3189"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1206.3189v2 (Theorem 1, Corollaries 1-2, read in full). IEEE Trans. Inf. Theory 59(6):3922-3931, June 2013."
+  - title: "Symetrisation dans l'espace de Gauss"
+    authors:
+      - "Antoine Ehrhard"
+    id: "https://doi.org/10.7146/math.scand.a-12035"
+    type: paper
+    location: "https://doi.org/10.7146/math.scand.a-12035"
+    relationship: background
+    author_endorsement: n/a
+    note: "Math. Scand. 53(2):281-301, Dec. 1983 (Theoremes 3.2-3.3, pp. 294-295, read directly). Cited in the companion paper's unformalized Remark 7 for convexity of individual and average SER on [s_0, infinity) whenever max_i P_{ei}(s_0) <= 1/2 (eventually for families with vanishing maximal SER at design SNR)."
+  - title: "Comments on “A Representation for the Symbol Error Rate Using Completely Monotone Functions”"
+    authors:
+      - "Berkan Dulek"
+    id: "https://doi.org/10.1109/TIT.2013.2290712"
+    type: paper
+    location: "IEEE Trans. Inf. Theory 60(2):1367-1370 (2014)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition 1 corrects the support limit in the Laplace representation to one eighth of the squared minimum separation."
+  - title: "Universal Bounds on the Derivatives of the Symbol Error Rate for Arbitrary Constellations"
+    authors:
+      - "Berkan Dulek"
+    id: "https://doi.org/10.1109/TSP.2013.2296273"
+    type: paper
+    location: "IEEE Trans. Signal Process. 62(5):1070-1077 (2014)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Example 2.1 gives a sufficient condition for SER convexity in terms of the minimum boundary distance."
+  - title: "Convexity Properties of Detection Probability Under Additive Gaussian Noise: Optimal Signaling and Jamming Strategies"
+    authors:
+      - "Berkan Dulek"
+      - "Sinan Gezici"
+      - "Orhan Arikan"
+    id: "https://doi.org/10.1109/TSP.2013.2259820"
+    type: paper
+    location: "IEEE Trans. Signal Process. 61(13):3303-3310 (2013)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition 1 concerns a Neyman–Pearson detector at a fixed false-alarm level."
+
+related_formalizations: []
+
+status:
+  scope: "Proves all 6 compared theorems in Solution.lean and ErrorProbConvexity (6 of 6 compared declarations in comparator.json) in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) across 138 explicitly listed public theorems and lemmas in ErrorProbConvexity/Verify.lean (6 compared, 132 supporting; excluding Sanity.lean and unqueried internal helpers), with zero sorry outside Challenge.lean's 6 intentional specification placeholders, zero native_decide, and standard axioms only. Construction 1 uses equal-energy binary-labeled codes (2^(B n) codewords) and refutes average SER and average BER convexity under vanishing average error; Construction 2 uses equal-energy binary-cardinality codes and refutes decoded-pair PEP convexity (eq. (7)) under vanishing maximal error without claiming maximal-error SER or BER failure. Theorem 9 and its distance condition (34) remain intact."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems produced the written proof and Lean 4 formalization; mechanical proof checking is performed by the Lean 4 kernel (lake build, ErrorProbConvexity/Verify.lean axiom checks, and ErrorProbConvexity/Sanity.lean witness checks), with Palomar Comparator verification running after submission. Raw prompt/session transcripts are not included in this repository."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems formalized the Gaussian projection and Mills-ratio bounds, Householder spherical-cap Chernoff bound, expurgated spherical code existence, product ML decoding factorization, and both counterexample families in Lean 4; raw prompt/session transcripts are not included in this repository."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Automated statement-fidelity assessment and backtranslation recorded in ErrorProbConvexity/fidelity.json; raw prompt/session transcripts are not included in this repository."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "Automated statement-fidelity comparison of formal Lean statements and definitions against informal mathematical statements; raw prompt/session transcripts are not included in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery, Lean 4 formalization, and automated statement-fidelity assessment; the Lean 4 kernel performs mechanical verification (lake build, ErrorProbConvexity/Verify.lean axiom checks, and ErrorProbConvexity/Sanity.lean checks; Palomar Comparator verification runs after submission). Raw prompt/session transcripts are not included in this repository. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Real AWGN noise is modeled on Fin N -> Real by the product measure of N standard Gaussian distributions (ProbabilityTheory.gaussianReal 0 1), with codewords on the sphere of squared norm N and noise Z / sqrt(s). Strict ML Voronoi regions define pep, serOf, avgSER, and avgBER without tie-breaking ambiguity because tie hyperplanes are proved to have measure zero for every s > 0. Binary message counts 2^(B n) are used in both Construction 1 and Construction 2 (with m = 2^r - 2 so m + 2 = 2^r in Construction 2)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Verified by a full-kernel Lean 4.35.0 build covering 6 of 6 compared declarations (all 6 marked is_main: true in ErrorProbConvexity/fidelity.json as compared target claims; grouped in prose as 3 main theorems and 3 supporting lemmas) in Solution.lean / comparator.json, 138 standalone #print axioms queries in ErrorProbConvexity/Verify.lean (6 compared, 132 supporting), 42 public Sanity.lean theorems (3 hypothesis-satisfiability witnesses for the 3 parametrized lemmas, 3 existential conclusion-instantiation checks for the 3 closed existential theorems marked inapplicable for binder-witness coverage in receipt.json, 16 affirmative evaluations, 14 negative definition tests, 3 hypothesis-removal counterexamples, and 3 model checks covering tie exclusion, one-word code rate, and zero-energy rejection), zero sorry outside Challenge.lean's 6 specification stubs, zero native_decide, and standard axioms only. An automated statement-fidelity assessment mapped and compared all 6 formal theorem statements and all 15 project-local declarations against the informal mathematical statements, as documented in ErrorProbConvexity/fidelity.json. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ErrorProbConvexity"
+  theorems:
+    - name: "convexOn_snr_rescaling_iff"
+      informal: "Positive linear rescaling gamma = N s preserves convexity on [1, infinity) versus [N, infinity) for every N > 0."
+    - name: "serOf_antitoneOn_Ioi"
+      informal: "Radial nesting of strict ML Voronoi regions implies each individual conditional symbol error rate serOf C i is non-increasing on (0, infinity)."
+    - name: "antitoneOn_of_convexOn_bddAbove"
+      informal: "Every convex function on [a, infinity) that is bounded above is non-increasing on [a, infinity)."
+    - name: "spherical_capacity_code_exists"
+      informal: "For all sufficiently large L and k = floor(L/2 - L^(7/8)), there exists an equal-energy spherical code in R^L with 2^k codewords and maximal symbol error at most exp(-sqrt(L)/32) uniformly for all s >= 1."
+    - name: "refutation_avg_ser_and_ber_convexity"
+      informal: "Construction 1: there exists a sequence of equal-energy binary-labeled codes with N n -> infinity, rates approaching awgnCapacity 1 = 1/2, and avgSER(1), avgBER(1) -> 0 such that neither avgSER nor avgBER is convex on [1, infinity) for any n."
+    - name: "refutation_max_error_pep_convexity"
+      informal: "Construction 2: there exists a sequence of equal-energy binary-cardinality codes with N n -> infinity, rates approaching awgnCapacity 1 = 1/2, and maximal SER vanishing uniformly on [1, infinity), together with distinct message pairs (i0 n, j0 n) whose decoded-pair PEP strictly increases from s = 1 to s = 16/9 and fails convexity on [1, infinity)."

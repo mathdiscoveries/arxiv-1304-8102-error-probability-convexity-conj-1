@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErrorProbConvexity.convexOn_snr_rescaling_iff",
+    "ErrorProbConvexity.serOf_antitoneOn_Ioi",
+    "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove",
+    "ErrorProbConvexity.spherical_capacity_code_exists",
+    "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity",
+    "ErrorProbConvexity.refutation_max_error_pep_convexity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
