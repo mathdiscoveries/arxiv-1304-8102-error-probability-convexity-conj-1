@@ -18,12 +18,12 @@ sources:
   - title: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+    id: "https://doi.org/10.5281/zenodo.25469282"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+    location: "https://doi.org/10.5281/zenodo.25469282"
     relationship: other
     author_endorsement: participated
-    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1."
   - title: "On Convexity of Error Rates in Digital Communications"
     authors:
       - "Sergey Loyka"

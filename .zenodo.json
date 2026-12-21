@@ -30,6 +30,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25469282",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1",
       "relation": "isSupplementTo",
       "scheme": "url"
