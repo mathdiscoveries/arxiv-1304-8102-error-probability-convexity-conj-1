@@ -1,0 +1,409 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "lean_exponent_gap_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "asymp_gap_exact",
+      "ok": true
+    },
+    {
+      "detail": "diff=1.557e-13",
+      "name": "const1_quadrature_converged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "const1_r16_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "const1_r256_near_half",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "within_b_rounded_up",
+      "ok": true
+    },
+    {
+      "detail": "d1=3.13e-13, d169=4.79e-08",
+      "name": "const2_quadrature_converged",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "const2_r30_crossover",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "const2_r64_large",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mills_r2048_c1_midpoint",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mills_r2048_perturbation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mills_r2048_c2_tail_m",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mills_r2048_c2_tail_zstar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mills_r2048_c2_gap",
+      "ok": true
+    },
+    {
+      "detail": "1-p3: 1.980e-11>=1.977e-11, p5: 4.300e-09>=4.296e-09",
+      "name": "outward_sci_rounding_upper_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1_mills_witness",
+      "ok": true
+    },
+    {
+      "detail": "mm1=0, mm2=0",
+      "name": "euclidean_decoding_equivalences",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "r_diag",
+      "note": "input_param: Analytic Mills-ratio diagnostic exponent r",
+      "raw": "2048"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tbl_const1": "$12$ & $2^{12}$ & $4.079$ & $0.93531$ & $0.53412$ & $0.18640$ & $-0.02673$ \\\\\n$16$ & $2^{16}$ & $4.710$ & $0.96945$ & $0.58014$ & $0.17361$ & $+0.00860$ \\\\\n$32$ & $2^{32}$ & $6.660$ & $0.99835$ & $0.70478$ & $0.13384$ & $+0.13868$ \\\\\n$64$ & $2^{64}$ & $9.419$ & $0.99999$ & $0.83529$ & $0.08441$ & $+0.29308$ \\\\\n$128$ & $2^{128}$ & $13.321$ & $1.00000$ & $0.94017$ & $0.03713$ & $+0.42160$ \\\\\n$256$ & $2^{256}$ & $18.839$ & $1.00000$ & $0.99046$ & $0.00837$ & $+0.48628$ \\\\",
+    "tbl_const2": "$20$ & $2^{20}$ & $1.8091$ & $1.9899$ & $0.0816$ \\\\\n$26$ & $2^{26}$ & $1.8918$ & $1.9476$ & $0.3655$ \\\\\n$30$ & $2^{30}$ & $1.9308$ & $1.9282$ & $1.0562$ \\\\\n$34$ & $2^{34}$ & $1.9618$ & $1.9130$ & $3.1580$ \\\\\n$40$ & $2^{40}$ & $1.9979$ & $1.8954$ & $17.1124$ \\\\\n$64$ & $2^{64}$ & $2.0800$ & $1.8564$ & $2.04 \\times 10^{4}$ \\\\"
+  },
+  "values": {
+    "asymp_exp169_sq": {
+      "auxiliary": false,
+      "key": "asymp_exp169_sq",
+      "note": "(4/3)^2 = 16/9",
+      "ratio": null,
+      "raw": "1.7777777777777777",
+      "tex": "1.7778",
+      "word": null
+    },
+    "asymp_exp1_sq": {
+      "auxiliary": false,
+      "key": "asymp_exp1_sq",
+      "note": "(3/2)^2",
+      "ratio": null,
+      "raw": "2.25",
+      "tex": "2.25",
+      "word": null
+    },
+    "asymp_exp_gap": {
+      "auxiliary": false,
+      "key": "asymp_exp_gap",
+      "note": "17/36",
+      "ratio": null,
+      "raw": "0.4722222222222222",
+      "tex": "0.4722",
+      "word": null
+    },
+    "b_err_r16": {
+      "auxiliary": false,
+      "key": "b_err_r16",
+      "note": "Outward-rounded within-B error bound m^{-6} at r=16",
+      "ratio": null,
+      "raw": "1.2699999999999998e-29",
+      "tex": "1.27 \\times 10^{-29}",
+      "word": null
+    },
+    "euclid_draws_total": {
+      "auxiliary": false,
+      "key": "euclid_draws_total",
+      "note": "Seeded Euclidean ML decoding checks across both constructions (0 mismatches)",
+      "ratio": null,
+      "raw": "1000",
+      "tex": "1000",
+      "word": "one thousand"
+    },
+    "excess_r16": {
+      "auxiliary": false,
+      "key": "excess_r16",
+      "note": "Delta_m at r=16",
+      "ratio": null,
+      "raw": "0.00860465397781418",
+      "tex": "0.00860",
+      "word": null
+    },
+    "excess_r256": {
+      "auxiliary": false,
+      "key": "excess_r256",
+      "note": "Delta_m at r=256",
+      "ratio": null,
+      "raw": "0.48627734505118225",
+      "tex": "0.48628",
+      "word": null
+    },
+    "exp169_r30": {
+      "auxiliary": false,
+      "key": "exp169_r30",
+      "note": "-log_m PEP_aux(16/9) at r=30",
+      "ratio": null,
+      "raw": "1.9281765611030215",
+      "tex": "1.9282",
+      "word": null
+    },
+    "exp169_r64": {
+      "auxiliary": false,
+      "key": "exp169_r64",
+      "note": "-log_m PEP_aux(16/9) at r=64",
+      "ratio": null,
+      "raw": "1.8563601209877025",
+      "tex": "1.8564",
+      "word": null
+    },
+    "exp1_r30": {
+      "auxiliary": false,
+      "key": "exp1_r30",
+      "note": "-log_m PEP_aux(1) at r=30",
+      "ratio": null,
+      "raw": "1.9308045432275274",
+      "tex": "1.9308",
+      "word": null
+    },
+    "exp1_r64": {
+      "auxiliary": false,
+      "key": "exp1_r64",
+      "note": "-log_m PEP_aux(1) at r=64",
+      "ratio": null,
+      "raw": "2.080041766691953",
+      "tex": "2.0800",
+      "word": null
+    },
+    "lean_exp169_sq": {
+      "auxiliary": false,
+      "key": "lean_exp169_sq",
+      "note": "1.36^2",
+      "ratio": null,
+      "raw": "1.8496",
+      "tex": "1.8496",
+      "word": null
+    },
+    "lean_exp1_sq": {
+      "auxiliary": false,
+      "key": "lean_exp1_sq",
+      "note": "1.47^2",
+      "ratio": null,
+      "raw": "2.1609",
+      "tex": "2.1609",
+      "word": null
+    },
+    "lean_exp_gap": {
+      "auxiliary": false,
+      "key": "lean_exp_gap",
+      "note": "1.47^2-1.36^2",
+      "ratio": null,
+      "raw": "0.3113",
+      "tex": "0.3113",
+      "word": null
+    },
+    "log10_pep_gap_diag": {
+      "auxiliary": false,
+      "key": "log10_pep_gap_diag",
+      "note": "Base-10 orders of magnitude separating PEP_aux(16/9) and PEP_aux(1) at r = 2048",
+      "ratio": null,
+      "raw": "190",
+      "tex": "190",
+      "word": "one hundred ninety"
+    },
+    "log_pep169_lower_diag": {
+      "auxiliary": false,
+      "key": "log_pep169_lower_diag",
+      "note": "Outward-rounded lower bound on ln PEP_aux(16/9) at r = 2048",
+      "ratio": null,
+      "raw": "-2632.22",
+      "tex": "-2632.22",
+      "word": null
+    },
+    "log_pep1_upper_diag": {
+      "auxiliary": false,
+      "key": "log_pep1_upper_diag",
+      "note": "Outward-rounded upper bound on ln PEP_aux(1) at r = 2048",
+      "ratio": null,
+      "raw": "-3071.72",
+      "tex": "-3071.72",
+      "word": null
+    },
+    "log_pep_gap_diag": {
+      "auxiliary": false,
+      "key": "log_pep_gap_diag",
+      "note": "Outward-rounded lower bound on ln(PEP_aux(16/9)/PEP_aux(1)) at r = 2048",
+      "ratio": null,
+      "raw": "439.5",
+      "tex": "439.50",
+      "word": null
+    },
+    "m_const1_min": {
+      "auxiliary": false,
+      "key": "m_const1_min",
+      "note": "Group-A size 2^r at first auxiliary midpoint violation",
+      "ratio": null,
+      "raw": "65536",
+      "tex": "65{,}536",
+      "word": "sixty-five thousand five hundred thirty-six"
+    },
+    "mid_excess_diag": {
+      "auxiliary": false,
+      "key": "mid_excess_diag",
+      "note": "Outward-rounded lower bound on p_m(3) - (1 + p_m(5))/2 at r = 2048",
+      "ratio": null,
+      "raw": "0.49999999",
+      "tex": "0.49999999",
+      "word": null
+    },
+    "one_minus_p3_upper_diag": {
+      "auxiliary": false,
+      "key": "one_minus_p3_upper_diag",
+      "note": "Outward-rounded upper bound on 1 - p_m(3) at r = 2048",
+      "ratio": null,
+      "raw": "1.98e-11",
+      "tex": "1.98 \\times 10^{-11}",
+      "word": null
+    },
+    "p1_r16": {
+      "auxiliary": false,
+      "key": "p1_r16",
+      "note": "p_m(1) at r=16",
+      "ratio": null,
+      "raw": "0.9694529014272653",
+      "tex": "0.96945",
+      "word": null
+    },
+    "p1_r256": {
+      "auxiliary": false,
+      "key": "p1_r256",
+      "note": "p_m(1) at r=256",
+      "ratio": null,
+      "raw": "1.0",
+      "tex": "1.00000",
+      "word": null
+    },
+    "p3_r16": {
+      "auxiliary": false,
+      "key": "p3_r16",
+      "note": "p_m(3) at r=16",
+      "ratio": null,
+      "raw": "0.5801378645984709",
+      "tex": "0.58014",
+      "word": null
+    },
+    "p3_r256": {
+      "auxiliary": false,
+      "key": "p3_r256",
+      "note": "p_m(3) at r=256",
+      "ratio": null,
+      "raw": "0.9904633151194318",
+      "tex": "0.99046",
+      "word": null
+    },
+    "p5_r16": {
+      "auxiliary": false,
+      "key": "p5_r16",
+      "note": "p_m(5) at r=16",
+      "ratio": null,
+      "raw": "0.17361351981404838",
+      "tex": "0.17361",
+      "word": null
+    },
+    "p5_r256": {
+      "auxiliary": false,
+      "key": "p5_r256",
+      "note": "p_m(5) at r=256",
+      "ratio": null,
+      "raw": "0.008371940136499001",
+      "tex": "0.00837",
+      "word": null
+    },
+    "p5_upper_diag": {
+      "auxiliary": false,
+      "key": "p5_upper_diag",
+      "note": "Outward-rounded upper bound on p_m(5) at r = 2048",
+      "ratio": null,
+      "raw": "4.3000000000000005e-09",
+      "tex": "4.30 \\times 10^{-9}",
+      "word": null
+    },
+    "r_const1_min": {
+      "auxiliary": false,
+      "key": "r_const1_min",
+      "note": "Smallest integer r >= 6 with auxiliary midpoint violation",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "r_const2_cross": {
+      "auxiliary": false,
+      "key": "r_const2_cross",
+      "note": "First scanned integer r >= 26 (D = 2^r) with PEP_aux(16/9) > PEP_aux(1)",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "r_diag": {
+      "auxiliary": false,
+      "key": "r_diag",
+      "note": "input_param: Analytic Mills-ratio diagnostic exponent r",
+      "ratio": null,
+      "raw": "2048",
+      "tex": "2048",
+      "word": "two thousand forty-eight"
+    },
+    "ratio_r30": {
+      "auxiliary": false,
+      "key": "ratio_r30",
+      "note": "PEP_aux(16/9)/PEP_aux(1) at r=30",
+      "ratio": null,
+      "raw": "1.0561680934291107",
+      "tex": "1.0562",
+      "word": null
+    },
+    "ratio_r64": {
+      "auxiliary": false,
+      "key": "ratio_r64",
+      "note": "PEP_aux(16/9)/PEP_aux(1) at r=64",
+      "ratio": null,
+      "raw": "20390.72321467856",
+      "tex": "2.04 \\times 10^{4}",
+      "word": null
+    },
+    "u_diag": {
+      "auxiliary": false,
+      "key": "u_diag",
+      "note": "sqrt(2 ln 2^2048)",
+      "ratio": null,
+      "raw": "53.28349511409265",
+      "tex": "53.28",
+      "word": null
+    }
+  }
+}
