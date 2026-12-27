@@ -105,6 +105,17 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Proposition 1 concerns a Neyman–Pearson detector at a fixed false-alarm level."
+  - title: "Gradient of Error Probability of $M$-ary Hypothesis Testing Problems Under Multivariate Gaussian Noise"
+    authors:
+      - "Minoh Jeong"
+      - "Alex Dytso"
+      - "Martina Cardone"
+    id: "doi:10.1109/lsp.2020.3031487"
+    type: paper
+    location: "https://doi.org/10.1109/lsp.2020.3031487"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 

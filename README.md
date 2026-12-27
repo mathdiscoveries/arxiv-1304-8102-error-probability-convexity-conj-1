@@ -125,6 +125,7 @@ Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
   Jamming Strategies*, *IEEE Trans. Signal Process.* 61(13):3303–3310 (2013),
   `doi:10.1109/TSP.2013.2259820`. Proposition 1 concerns a Neyman–Pearson
   detector at a fixed false-alarm level.
+- Minoh Jeong, Alex Dytso, Martina Cardone, "Gradient of Error Probability of $M$-ary Hypothesis Testing Problems Under Multivariate Gaussian Noise" ([doi:10.1109/lsp.2020.3031487](https://doi.org/10.1109/lsp.2020.3031487)).
 
 ## Caveats
 
