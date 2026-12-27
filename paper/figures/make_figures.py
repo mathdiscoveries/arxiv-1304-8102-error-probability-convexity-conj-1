@@ -7,7 +7,7 @@ the hughes-article.cls visual palette:
      (b) Construction 2 auxiliary PEP exponent crossover at r = 30,
      (c) Sharp regime map separating refuted, Ehrhard-convex, and open cases.
   2. figures/discovery_architecture.png: 4-column proof and Lean 4 dependency
-     architecture DAG with clean non-crossing routing channels.
+     architecture DAG.
 """
 
 from __future__ import annotations
@@ -463,8 +463,7 @@ def build_discovery_architecture(outpath: Path) -> None:
         LIGHT_AMBER, AMBER, AMBER, ls='--',
     )
 
-    # Clean non-crossing arrows!
-    draw_elbow_arrow([(1.13, 3.27), (1.13, 3.34), (6.75, 3.34), (6.75, 3.09)], SLATE)
+    # Arrows: the two between columns 2 and 3 that change rows cross.
     draw_arrow(2.23, 1.96, 2.55, 2.34, NAVY)
     draw_elbow_arrow([(1.13, 0.45), (1.13, 0.20), (6.75, 0.20), (6.75, 0.57)], NAVY)
     draw_arrow(5.15, 2.50, 5.45, 2.50, TEAL)
