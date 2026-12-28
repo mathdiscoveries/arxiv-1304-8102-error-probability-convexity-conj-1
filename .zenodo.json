@@ -98,6 +98,11 @@
       "identifier": "10.1109/TSP.2013.2259820",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/lsp.2020.3031487",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

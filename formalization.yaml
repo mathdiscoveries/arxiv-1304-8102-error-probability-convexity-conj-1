@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
-  description: "Loyka, Kostina, and Gagnon (arXiv:1304.8102v1, Section IV, Conjecture 1) conjectured that every capacity-achieving code over a real AWGN channel with uniform messages and minimum-distance (ML) decoding has convex error rates at and above its design SNR. This pure-kernel Lean 4 package proves all 6 compared theorems refuting Conjecture 1 at unit per-use design SNR s = 1 (equivalent to average unit energy SNR gamma = N s): SNR rescaling equivalence, radial-nesting monotonicity of individual SER, non-increasingness of bounded-above convex functions on [a, infinity), random-coding existence of capacity-achieving spherical codes with maximal error at most exp(-sqrt(L)/32), Construction 1 proving existence of equal-energy codes refuting average SER and BER convexity under vanishing average error (proved using Cartesian-product witnesses and midpoint violation at s in {1, 3, 5}), and Construction 2 proving existence of equal-energy codes refuting decoded-pair PEP convexity under uniformly vanishing maximal error via strict increase from s = 1 to s = 16/9. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
+  description: "Loyka, Kostina, and Gagnon (arXiv:1304.8102v1, Section IV, Conjecture 1) conjectured that every capacity-achieving code over a real AWGN channel with uniform messages and minimum-distance (ML) decoding has convex error rates at and above its design SNR. This pure-kernel Lean 4 package proves all 6 compared theorems refuting Conjecture 1 at unit per-use design SNR s = 1 (equivalent to average unit energy SNR gamma = N s): SNR rescaling equivalence, radial-nesting monotonicity of individual SER, non-increasingness of bounded-above convex functions on [a, infinity), random-coding existence of capacity-achieving spherical codes with maximal error at most exp(-sqrt(L)/32), Construction 1 proving existence of equal-energy codes refuting average SER and BER convexity under vanishing average error (proved using Cartesian-product witnesses and midpoint violation at s in {1, 3, 5}), and Construction 2 proving existence of equal-energy codes refuting decoded-pair PEP convexity under uniformly vanishing maximal error via strict increase from s = 1 to s = 16/9. Zero sorry in the proved library, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -19,9 +19,9 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25469282"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25469282"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
     note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1304-8102-error-probability-convexity-conj-1."
   - title: "On Convexity of Error Rates in Digital Communications"
