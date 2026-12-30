@@ -1,4 +1,4 @@
-# Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes (Lean 4)
+# Refutation of Loyka-Kostina-Gagnon Conjecture 1 on AWGN Error-Rate Convexity (arXiv:1304.8102) (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -138,4 +138,4 @@ Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
 - Generated and checked by AI systems. No human mathematician has yet refereed
   the proof.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

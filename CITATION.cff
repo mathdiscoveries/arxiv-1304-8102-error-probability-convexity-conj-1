@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes"
+title: "Refutation of Loyka-Kostina-Gagnon Conjecture 1 on AWGN Error-Rate Convexity (arXiv:1304.8102)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
