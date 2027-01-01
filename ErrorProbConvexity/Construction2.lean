@@ -66,8 +66,8 @@ lemma aux2_energy_ok {m : ℕ} (hm : 1024 ≤ m) :
 
 /-- Codeword map for Construction 2's `D = m + 2` auxiliary constellation:
 index `0` is `i₀ = -u e₀ + h e_*`, index `1` is `j₀ = u e₀ + h e_*`, and index
-`2 + l` (`l < m`) is `b_l = 2 u e_l + h' e_*` (coordinate `0` is `e₀`,
-coordinate `1` is `e_*`, coordinate `2 + l` is `e_l`). -/
+`2 + l` (`0 ≤ l < m`) is `b_(l+1) = 2 u e_(l+1) + h' e_*` (coordinate `0` is `e₀`,
+coordinate `1` is `e_*`, coordinate `2 + l` is `e_(l+1)`). -/
 noncomputable def auxWord2 (m : ℕ) (idx : Fin (m + 2)) : Fin (m + 2) → ℝ :=
   let D : ℝ := ((m + 2 : ℕ) : ℝ)
   let u := uParam m
@@ -437,8 +437,9 @@ lemma serOf_auxCode2_le {m : ℕ} (hm : 1024 ≤ m) (i : Fin (m + 2)) {s : ℝ} 
 
 /-! ## Exact Algebraic Characterization of Decoding `j₀ = 1` Given `i₀ = 0` -/
 
-/-- Exact pairwise conditions for `j₀ = 1` to beat `i₀ = 0` and each `b_k` (`k ≥ 2`)
-when `i₀ = 0` is transmitted at SNR `s > 0`. -/
+/-- For `m ≥ 1024`, exact conditions for index `1` (`j₀`) to beat index `0` (`i₀`) and every
+competitor at index `2 ≤ k < m + 2`, which is the word `b_(k-1)`, when `i₀` is transmitted at
+SNR `s > 0`. -/
 lemma auxCode2_voronoi_1_iff {m : ℕ} (hm : 1024 ≤ m) (z : Fin (m + 2) → ℝ) {s : ℝ} (hs : 0 < s) :
     let D : ℝ := ((m + 2 : ℕ) : ℝ)
     let u := uParam m

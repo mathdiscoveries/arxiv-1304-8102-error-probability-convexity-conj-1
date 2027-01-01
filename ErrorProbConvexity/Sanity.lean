@@ -21,8 +21,9 @@ for the 3 parametrized lemmas, 3 existential conclusion-instantiation checks for
 the 3 closed existential theorems, affirmative evaluations of the concrete
 equal-energy codes and definitions (`EqualEnergyCode`, `mlVoronoi`,
 `awgnCapacity`, `codeRate`, `hammingDist`, `energyOneError`, `auxCode1`, `auxCode2`),
-and negative counterexamples showing why key hypotheses (`0 < N`, `hbdd`, convexity,
-strict Voronoi ties, equal energy) are genuinely load-bearing.
+and negative tests. Three counterexamples test removing positivity of `N`, boundedness
+above (`hbdd`) or convexity. Three further tests check tie exclusion, the one-word rate
+and rejection of zero energy in dimension one.
 -/
 
 @[expose] public section
@@ -124,7 +125,7 @@ theorem sanity_auxCode2_exists :
       ∀ i, normSq (C.codeword i) = ((1024 + 2 : ℕ) : ℝ) :=
   ⟨auxCode2 1024 le_rfl, (auxCode2 1024 le_rfl).energy⟩
 
-/-! ### Negative Counterexamples (Hypotheses Are Load-Bearing) -/
+/-! ### Hypothesis-Removal Counterexamples and Model Checks -/
 
 /-- Negative test 1: Dropping the upper-bound hypothesis `hbdd` breaks
 `antitoneOn_of_convexOn_bddAbove`: `energyOneError 1 id` is convex on `[1, ∞)` yet strictly increasing. -/
@@ -215,14 +216,6 @@ theorem sanity_pos_stdGauss_univ : stdGauss 1 Set.univ = 1 :=
 
 theorem sanity_neg_stdGauss_empty : stdGauss 1 ∅ ≠ 1 := by
   simp
-
-theorem sanity_pos_dot_ones :
-    dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (1 : ℝ)) = 1 := by
-  simp [dot]
-
-theorem sanity_neg_dot_zero :
-    dot (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (0 : ℝ)) ≠ 1 := by
-  simp [dot]
 
 theorem sanity_pos_distSq_antipodal :
     distSq (fun _ : Fin 1 => (1 : ℝ)) (fun _ : Fin 1 => (-1 : ℝ)) = 4 := by

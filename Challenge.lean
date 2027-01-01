@@ -16,7 +16,7 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 /-!
 # Palomar Challenge: Refutation of Conjecture 1 on Convexity of Error Rates of Capacity-Achieving Codes
 
-Definitions verbatim as in `ErrorProbConvexity/Defs.lean`; six compared
+The 14 definitions used in the compared statements verbatim as in `ErrorProbConvexity/Defs.lean`; six compared
 theorems matched by `Solution.lean` via `comparator.json`:
 1. `convexOn_snr_rescaling_iff`
 2. `serOf_antitoneOn_Ioi`
@@ -40,10 +40,6 @@ noncomputable def stdGauss (N : ℕ) : Measure (Fin N → ℝ) :=
 /-- Squared Euclidean norm `‖x‖₂² = ∑ i, (x i)²` on `Fin N → ℝ`. -/
 def normSq {N : ℕ} (x : Fin N → ℝ) : ℝ :=
   ∑ i : Fin N, (x i) ^ 2
-
-/-- Standard Euclidean inner product `⟨x, y⟩ = ∑ i, x i * y i` on `Fin N → ℝ`. -/
-def dot {N : ℕ} (x y : Fin N → ℝ) : ℝ :=
-  ∑ i : Fin N, x i * y i
 
 /-- Squared Euclidean distance `‖x - y‖₂² = ∑ i, (x i - y i)²` on `Fin N → ℝ`. -/
 def distSq {N : ℕ} (x y : Fin N → ℝ) : ℝ :=
@@ -125,9 +121,9 @@ theorem antitoneOn_of_convexOn_bddAbove {f : ℝ → ℝ} {a B : ℝ}
     AntitoneOn f (Set.Ici a) := by
   sorry
 
-/-- Existence of capacity-achieving equal-energy spherical codes in `ℝ^L` with
-`2^k` codewords (`k = ⌊L/2 - L^{7/8}⌋`) and maximal symbol error at most
-`exp(-√L / 32)` uniformly for all `s ≥ 1`. -/
+/-- Existence, for all sufficiently large `L`, of capacity-achieving equal-energy
+spherical codes in `ℝ^L` with `2^k` codewords (`k = ⌊L/2 - L^{7/8}⌋`) and maximal
+symbol error at most `exp(-√L / 32)` uniformly for all `s ≥ 1`. -/
 theorem spherical_capacity_code_exists :
     ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
       let k := Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8))

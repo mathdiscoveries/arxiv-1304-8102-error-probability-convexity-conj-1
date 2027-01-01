@@ -22,7 +22,8 @@ noise `Z / √s` at per-use SNR `s > 0`, strict minimum-distance (maximum-likeli
 Voronoi regions, decoded-pair pairwise error probability (PEP, eq. (7) of Loyka,
 Kostina, and Gagnon), individual and average symbol error rates (SER), average bit
 error rate (BER) under a binary labeling, unit-energy SNR rescaling `γ = N s`, and
-real AWGN capacity `C(s) = (1/2) log₂(1 + s)`. Shared verbatim with `Challenge.lean`.
+real AWGN capacity `C(s) = (1/2) log₂(1 + s)`. The 14 definitions used in the
+compared statements are shared verbatim with `Challenge.lean`; `dot` is a proof helper.
 -/
 
 @[expose] public section

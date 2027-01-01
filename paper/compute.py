@@ -2,12 +2,12 @@
 
 Runs with Python standard library plus `ouropen_emit` only, with zero read
 access to any manuscript or metadata file. Computes:
-  1. Exact finite-m quadrature of Construction 1 Group-A error p_m(s) and
-     midpoint convexity excess Delta_m = p_m(3) - (p_m(1) + p_m(5)) / 2.
-  2. Exact 2D log-space quadrature of Construction 2 auxiliary pairwise error
-     probability PEP_aux(s) at s = 1 and s = 16/9 for binary-cardinality
-     dimensions D = m + 2 = 2^r, keeping the exact spherical correction delta.
-  3. Rigorous Mills-ratio analytic diagnostics at r = 2048.
+  1. Composite Simpson quadrature of the finite-m formula for the Construction 1
+     Group-A error p_m(s), and the excess Delta_m = p_m(3) - (p_m(1) + p_m(5)) / 2.
+  2. Numerical quadrature, in log space, of the two-dimensional formula for the
+     Construction 2 auxiliary pairwise error probability PEP_aux(s) at s = 1 and
+     s = 16/9 for D = m + 2 = 2^r, retaining the spherical correction delta.
+  3. Floating-point evaluation of analytic Mills bounds at r = 2048.
   4. Deterministic Euclidean nearest-neighbor verification of the algebraic
      decoding equivalences in both constructions.
 """
@@ -32,7 +32,7 @@ def gauss_tail(x: float) -> float:
 
 
 def log_gauss_tail(x: float) -> float:
-    """High-precision log Q(x) valid without underflow for arbitrarily large x."""
+    """Floating-point log Q(x) by erfc or a finite continued fraction, if all values are representable."""
     if x <= 25.0:
         return math.log(0.5 * math.erfc(x / SQRT2))
     # Asymptotic continued fraction for erfcx(z) = exp(z^2) erfc(z) at z = x/sqrt(2):
@@ -47,7 +47,7 @@ def log_gauss_tail(x: float) -> float:
 
 
 def mills_log_bounds(x: float) -> tuple[float, float]:
-    """Rigorous lower and upper bounds on log Q(x) for x > 0."""
+    """Analytic Mills bounds on log Q(x), x > 0, in floating point: no directed rounding, limited range."""
     common = -0.5 * x * x - LOG_SQRT_2PI
     lo = common + math.log(x / (1.0 + x * x))
     hi = common - math.log(x)
@@ -61,12 +61,12 @@ def _logsumexp(vals: list[float]) -> float:
 
 
 def _log1m_gauss_tail(x: float) -> float:
-    """Accurate log(1 - Q(x)) = log Phi(x) without cancellation."""
+    """Approximate log(1 - Q(x)) = log Phi(x) with a tail cutoff: 0 when log Q(x) < -700."""
     if x < -6.0:
         return log_gauss_tail(-x)
     q = gauss_tail(x)
     if q < 1e-12:
-        # Use exp(log_gauss_tail(x)) for very small tails to avoid underflow to 0.
+        # Evaluate small tails through log Q(x); below the cutoff, replace the tail by 0.
         lq = log_gauss_tail(x)
         if lq < -700.0:
             return 0.0
@@ -104,8 +104,8 @@ def const2_log_pep_aux(
 ) -> float:
     """Compute log PEP_aux(s) for Construction 2 at D = m + 2 = 2^r.
 
-    Integrates exactly over M = max_{1<=l<=m} Z_l and Z_* ~ N(0, 1), keeping
-    the exact spherical correction delta = sqrt(D - 4 u^2) - sqrt(D - u^2).
+    Analytic integral over M = max_{1<=l<=m} Z_l below the kink, truncated Simpson for the rest of M
+    and for Z_* ~ N(0, 1), with the exact formula delta = sqrt(D - 4 u^2) - sqrt(D - u^2).
     """
     m = (1 << r) - 2
     d_val = float(1 << r)
@@ -195,7 +195,7 @@ def const2_log_pep_aux(
 
 
 def verify_euclidean_decoding_equivalences() -> tuple[int, int, int]:
-    """Check algebraic decoding characterizations against exact L2 distances."""
+    """Compare the algebraic events with floating-point squared distances on the sampled coordinates."""
     rng = random.Random(20261219)
     n_draws = 200
     total_checked = 0
@@ -216,7 +216,7 @@ def verify_euclidean_decoding_equivalences() -> tuple[int, int, int]:
             y = [z[t] * inv_sqrt_s for t in range(m1)]
             y[0] += 0.5 * u1
             y_last = h_a + z[m1] * inv_sqrt_s
-            # Exact squared distance to Group-A point c (0 <= c < m1):
+            # Squared distance to Group-A point c on retained coordinates (the others add the same term for all c):
             dists = []
             for c in range(m1):
                 dsq = (y_last - h_a) ** 2
@@ -439,7 +439,7 @@ def main() -> None:
     e.emit('p5_r256', p5_256, fmt='.5f', note='p_m(5) at r=256')
     e.emit('excess_r256', ex_256, fmt='.5f', note='Delta_m at r=256')
 
-    # 3. Construction 2 exact 2D quadrature & convergence check.
+    # 3. Construction 2 numerical quadrature & mesh refinement check.
     lp1_30_c = const2_log_pep_aux(30, 1.0, n_y=240, n_z=36)
     lp1_30_f = const2_log_pep_aux(30, 1.0, n_y=480, n_z=72)
     lp169_30_c = const2_log_pep_aux(30, 16.0 / 9.0, n_y=240, n_z=36)
@@ -502,7 +502,7 @@ def main() -> None:
         note='PEP_aux(16/9)/PEP_aux(1) at r=64',
     )
 
-    # 4. Rigorous Mills-ratio analytic diagnostics at r = 2048 (matching evidence/check.py).
+    # 4. Floating-point Mills-ratio diagnostics at r = 2048 (matching evidence/check.py).
     r_diag = 2048
     log_m_diag = r_diag * math.log(2.0)
     u_diag = math.sqrt(2.0 * log_m_diag)

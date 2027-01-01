@@ -1,329 +1,294 @@
 {
   "schema_version": 2,
-  "target": "ErrorProbConvexity",
   "discipline": "info-coding",
-  "sources_sha256": "f5a3759e7a80a951bba90206245062fe386140e9c7eb7a86979e6807db1230cc",
+  "sources_sha256": "a6a5d225e2275facadbd2a53cb172d16d9432278b8632869f0181b33390e3c4d",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
     "axiom_reports": 138,
-    "specification_definitions": 15,
     "compared_theorems": 6,
     "supporting": 132,
-    "note": "axiom_reports counts the standalone #print axioms queries in ErrorProbConvexity/Verify.lean. The 6 compared and 132 supporting queries exclude Sanity.lean theorems and internal helpers without their own query."
+    "note": "ErrorProbConvexity/Verify.lean runs #print axioms on 138 declarations: the 6 library theorems that prove the statements compared in Challenge.lean and 132 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
-      "claim_id": "C1",
-      "informal_statement": "Positive linear rescaling `γ = N s` between\n   the source paper's unit-average-energy SNR `γ ≥ N` and per-use SNR `s ≥ 1`\n   preserves convexity (`ConvexOn ℝ (Set.Ici N) (energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f`)\n   for every `N > 0`.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": true,
+      "id": "claim-1",
+      "informal_statement": "Positive linear rescaling `γ = N s` between the source paper's unit-average-energy SNR `γ ≥ N` and per-use SNR `s ≥ 1` preserves convexity (`ConvexOn ℝ (Set.Ici N) (energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f`) for every natural number `N > 0`.",
       "lean_theorem": "ErrorProbConvexity.convexOn_snr_rescaling_iff",
       "lean_statement_sha256": "ee0436632c442416705f440b315ebaef91017ee5c778eb5204d352404a28ad00",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous"
-    },
-    {
-      "claim_id": "C2",
-      "informal_statement": "Radial nesting of strict ML Voronoi regions around\n   each codeword implies that for every equal-energy code `C` and message `i`, the\n   conditional symbol error probability `serOf C i` is non-increasing on `(0, ∞)`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous",
+      "justification": "ErrorProbConvexity.convexOn_snr_rescaling_iff matches the source claim verbatim: for every N : ℕ with 0 < N and every f : ℝ → ℝ, ConvexOn ℝ (Set.Ici (N : ℝ)) (ErrorProbConvexity.energyOneError N f) ↔ ConvexOn ℝ (Set.Ici 1) f, where ErrorProbConvexity.energyOneError N f γ = f (γ / (N : ℝ)). The hypothesis 0 < N excludes the N = 0 real division-by-zero collapse tested by ErrorProbConvexity.Sanity.neg_rescaling_fails_at_zero. Nonvacuity is witnessed by ErrorProbConvexity.Sanity.convexOn_snr_rescaling_iff_nonvacuous."
+    },
+    {
+      "id": "claim-2",
+      "informal_statement": "Radial nesting of strict ML Voronoi regions around each codeword implies that for every equal-energy code `C` and message `i`, the conditional symbol error probability `serOf C i` is non-increasing on `(0, ∞)`.",
       "lean_theorem": "ErrorProbConvexity.serOf_antitoneOn_Ioi",
       "lean_statement_sha256": "e20798b54aa4d1b307d52390fa3b6338a9edc59550ccd4fe874bf029f87cf63f",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous"
-    },
-    {
-      "claim_id": "C3",
-      "informal_statement": "Every convex function on `[a, ∞)` that is\n   bounded above is non-increasing on `[a, ∞)`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous",
+      "justification": "ErrorProbConvexity.serOf_antitoneOn_Ioi proves AntitoneOn (ErrorProbConvexity.serOf C i) (Set.Ioi 0) for every N M : ℕ, every C : ErrorProbConvexity.EqualEnergyCode N M, and every i : Fin M. The open ray Set.Ioi 0 strictly excludes s ≤ 0 (where Lean's Real.sqrt and division-by-zero conventions would make ErrorProbConvexity.scaleAdd noiseless), and ErrorProbConvexity.stdGauss N is a probability measure so ENNReal.toReal never hits ⊤. Binder inhabitation is witnessed by ErrorProbConvexity.Sanity.serOf_antitoneOn_Ioi_nonvacuous."
+    },
+    {
+      "id": "claim-3",
+      "informal_statement": "Every convex function on `[a, ∞)` that is bounded above is non-increasing on `[a, ∞)`.",
       "lean_theorem": "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove",
       "lean_statement_sha256": "a9537fde674e1a9e4876759e3909933280d1a33780997f13009a81b7c5229a54",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous"
-    },
-    {
-      "claim_id": "C4",
-      "informal_statement": "There exists `L₀` such that for every\n   `L ≥ L₀` and `k = ⌊L/2 - L^{7/8}⌋`, there exists an `EqualEnergyCode L (2^k)`\n   whose conditional symbol error probability is at most `exp(-√L / 32)` uniformly\n   for every codeword and every `s ≥ 1`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous",
+      "justification": "ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove proves that for any f : ℝ → ℝ and a B : ℝ, ConvexOn ℝ (Set.Ici a) f and ∀ x ∈ Set.Ici a, f x ≤ B imply AntitoneOn f (Set.Ici a). Universally quantifying the upper bound B : ℝ is logically equivalent to boundedness above on Set.Ici a, with no sign restriction on a or B and no junk values. Nonvacuity is witnessed by ErrorProbConvexity.Sanity.antitoneOn_of_convexOn_bddAbove_nonvacuous."
+    },
+    {
+      "id": "claim-4",
+      "informal_statement": "There exists `L₀` such that for every `L ≥ L₀` and `k = ⌊L/2 - L^{7/8}⌋`, there exists an `EqualEnergyCode L (2^k)` whose conditional symbol error probability is at most `exp(-√L / 32)` uniformly for every codeword and every `s ≥ 1`.",
       "lean_theorem": "ErrorProbConvexity.spherical_capacity_code_exists",
       "lean_statement_sha256": "0e4f581687b4d6a7bdaa0a95a0e3f62dd9c041886545638f6e1529385b5f317e",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C5",
-      "informal_statement": "There exists a\n   sequence of equal-energy codes `C n` in dimension `N n → ∞` with binary message\n   cardinality `2^(B n)` and bijective binary labelings `label n` whose code rates\n   converge to `awgnCapacity 1 = 1/2` bits per use and whose average SER and average\n   BER at design SNR `s = 1` both converge to `0`, yet for every `n` neither\n   `avgSER (C n)` nor `avgBER (C n) (label n)` is convex on `[1, ∞)`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ErrorProbConvexity.spherical_capacity_code_exists proves ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L → let k := Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8)); ∃ C : ErrorProbConvexity.EqualEnergyCode L (2 ^ k), ∀ s : ℝ, 1 ≤ s → ∀ i : Fin (2 ^ k), ErrorProbConvexity.serOf C i s ≤ Real.exp (-Real.sqrt (L : ℝ) / 32). The proof establishes L₀ = 2 ^ 40, where (L : ℝ) / 2 - (L : ℝ) ^ (7 / 8) > 0 so Nat.floor matches mathematical floor without clamping, s ≥ 1 > 0 avoids non-positive SNR conventions in ErrorProbConvexity.scaleAdd, and L ≥ 0 avoids negative inputs to Real.sqrt."
+    },
+    {
+      "id": "claim-5",
+      "informal_statement": "There exists a sequence of equal-energy codes `C n` in dimension `N n → ∞` with binary message cardinality `2^(B n)` and bijective binary labelings `label n` whose code rates converge to `awgnCapacity 1 = 1/2` bits per use and whose average SER and average BER at design SNR `s = 1` both converge to `0`, yet for every `n` neither `avgSER (C n)` nor `avgBER (C n) (label n)` is convex on `[1, ∞)`.",
       "lean_theorem": "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity",
       "lean_statement_sha256": "a3109acbbb5996f1aa95516f179f4c5e159fa1183d8e311df448a991bd539001",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C6",
-      "informal_statement": "There exists a\n   sequence of equal-energy codes `C n` in dimension `N n → ∞` with binary message\n   cardinality `2^(B n)` whose code rates converge to `awgnCapacity 1 = 1/2` bits\n   per use and whose maximal symbol error probability vanishes uniformly over all\n   codewords and all `s ≥ 1`, together with distinct codeword pairs `i₀ n ≠ j₀ n`\n   such that the decoded-pair pairwise error probability (eq. (7)) strictly\n   increases from `s = 1` to `s = 16/9` and consequently fails convexity on `[1, ∞)`.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ErrorProbConvexity.refutation_avg_ser_and_ber_convexity matches every conjunct of the claim: sequences N B : ℕ → ℕ with ∀ n, 0 < N n and ∀ n, 0 < B n, equal-energy codes C n : ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n), bijective binary labelings label n : Fin (2 ^ B n) ≃ (Fin (B n) → Bool), (N n : ℝ) → ∞, ErrorProbConvexity.codeRate (N n) (2 ^ B n) → ErrorProbConvexity.awgnCapacity 1 (equal to 1 / 2, also checked in ErrorProbConvexity.Sanity.sanity_awgnCapacity_one), ErrorProbConvexity.avgSER (C n) 1 → 0, ErrorProbConvexity.avgBER (C n) (label n) 1 → 0, and for every n both ¬ ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgSER (C n)) and ¬ ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.avgBER (C n) (label n)). Every denominator and domain condition (N n > 0, B n > 0, 2 ^ B n ≥ 2, s ≥ 1) is strictly positive."
+    },
+    {
+      "id": "claim-6",
+      "informal_statement": "There exists a sequence of equal-energy codes `C n` in dimension `N n → ∞` with binary message cardinality `2^(B n)` whose code rates converge to `awgnCapacity 1 = 1/2` bits per use and whose maximal symbol error probability vanishes uniformly over all codewords and all `s ≥ 1`, together with distinct codeword pairs `i₀ n ≠ j₀ n` such that the decoded-pair pairwise error probability (eq. (7)) strictly increases from `s = 1` to `s = 16/9` and consequently fails convexity on `[1, ∞)`.",
       "lean_theorem": "ErrorProbConvexity.refutation_max_error_pep_convexity",
       "lean_statement_sha256": "38a7afcb7cdb8fe2a2a4f47847c3461ec199ef0adffebc534147d470145112d3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "ErrorProbConvexity.refutation_max_error_pep_convexity matches every conjunct of the claim: sequences N B : ℕ → ℕ with ∀ n, 0 < N n, codes C n : ErrorProbConvexity.EqualEnergyCode (N n) (2 ^ B n), distinct indices i₀ n ≠ j₀ n (which also forces 2 ^ B n ≥ 2), (N n : ℝ) → ∞, ErrorProbConvexity.codeRate (N n) (2 ^ B n) → ErrorProbConvexity.awgnCapacity 1 = 1 / 2, uniform vanishing of ErrorProbConvexity.serOf (C n) i s over all s ≥ 1 and all i : Fin (2 ^ B n) (since ErrorProbConvexity.serOf ≥ 0 by ErrorProbConvexity.serOf_nonneg), strict increase ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) 1 < ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n) (16 / 9), and ¬ ConvexOn ℝ (Set.Ici 1) (ErrorProbConvexity.pep (C n) (i₀ n) (j₀ n)) for every n. ErrorProbConvexity.pep is the exact full-constellation ML Voronoi transition probability of eq. (7), and all denominators and SNR points are strictly positive."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "ErrorProbConvexity.avgBER",
       "kind": "division_operator",
-      "justification": "C5 supplies B n > 0 and M = 2^(B n) > 0 at every index. Their real product is positive. A zero-bit singleton cannot occur."
+      "justification": "Real division by (M : ℝ) * (B : ℝ) is benign in ErrorProbConvexity.refutation_avg_ser_and_ber_convexity, which explicitly proves ∀ n, 0 < B n and sets M = 2 ^ (B n) ≥ 2 > 0."
     },
     {
       "declaration": "ErrorProbConvexity.avgSER",
       "kind": "division_operator",
-      "justification": "C5 averages over exactly 2^(B n) messages. This natural power is positive even at exponent zero, so its real reciprocal is genuine."
+      "justification": "Real division by (M : ℝ) is benign in ErrorProbConvexity.refutation_avg_ser_and_ber_convexity, where M = 2 ^ (B n) ≥ 2 > 0 for every n."
     },
     {
       "declaration": "ErrorProbConvexity.awgnCapacity",
       "kind": "division_operator",
-      "justification": "Both divisors are real. The numeral 2 is positive and ln 2 > 0 since 2 > 1. At design the logarithms cancel, giving 1/2."
+      "justification": "Real division uses constant strictly positive denominators 2 and Real.log 2."
     },
     {
       "declaration": "ErrorProbConvexity.awgnCapacity",
       "kind": "junk_value_api",
-      "justification": "The capacity limits in C5 and C6 use only s = 1. Both Real.log arguments are 2, so no extension at zero or negative inputs is used."
+      "justification": "Real.log is applied to 2 > 0 and to 1 + s; in ErrorProbConvexity.refutation_avg_ser_and_ber_convexity and ErrorProbConvexity.refutation_max_error_pep_convexity it is evaluated at s = 1 where 1 + 1 = 2 > 0."
     },
     {
       "declaration": "ErrorProbConvexity.codeRate",
       "kind": "division_operator",
-      "justification": "Both sequence statements give 0 < N n for every n. Its real cast times the positive ln 2 is nonzero and converts nats per block to bits per use."
+      "justification": "Real division by (N : ℝ) * Real.log 2 is benign in ErrorProbConvexity.refutation_avg_ser_and_ber_convexity and ErrorProbConvexity.refutation_max_error_pep_convexity, both of which explicitly prove ∀ n, 0 < N n, and Real.log 2 > 0."
     },
     {
       "declaration": "ErrorProbConvexity.codeRate",
       "kind": "junk_value_api",
-      "justification": "The input to the numerator log is the positive real cast of 2^(B n) in both sequences. The base conversion uses log 2. Neither log sees zero."
+      "justification": "Real.log is applied to 2 > 0 and to (M : ℝ); in both refutation theorems M = 2 ^ (B n) ≥ 1 > 0."
     },
     {
       "declaration": "ErrorProbConvexity.distSq",
       "kind": "nat_truncating_sub",
-      "justification": "Both coordinates have type ℝ. Their signed real difference is squared before summing. Fin N indexes the terms and does not determine the subtraction type."
+      "justification": "Static false positive: x i and y i have type ℝ, so x i - y i is real subtraction, not truncated natural subtraction."
     },
     {
       "declaration": "ErrorProbConvexity.energyOneError",
       "kind": "division_operator",
-      "justification": "C1 explicitly assumes 0 < N. Thus γ / ↑N has positive real divisor and sends N to 1. Sanity.neg_rescaling_fails_at_zero exhibits why that assumption matters."
+      "justification": "Real division γ / (N : ℝ) is explicitly guarded by hN : 0 < N in ErrorProbConvexity.convexOn_snr_rescaling_iff, and the N = 0 failure is verified by ErrorProbConvexity.Sanity.neg_rescaling_fails_at_zero."
     },
     {
       "declaration": "ErrorProbConvexity.pep",
       "kind": "junk_value_api",
-      "justification": "The event is a preimage of the strict cell for j. Its measure is at most the mass 1 of the finite product of Gaussian probability measures. ENNReal.toReal cannot map infinity to zero here."
+      "justification": "ENNReal.toReal is applied to a probability measure ErrorProbConvexity.stdGauss N (total mass 1 < ⊤), so it never encounters the ⊤ ↦ 0 fallback."
     },
     {
       "declaration": "ErrorProbConvexity.refutation_max_error_pep_convexity",
       "kind": "division_operator",
-      "justification": "The endpoint (16 / 9 : ℝ) has positive divisor 9 and is strictly greater than 1. It is the same ordered pair at both SNRs."
+      "justification": "Real division appears in the explicit positive rational constant (16 / 9 : ℝ), whose denominator 9 is nonzero."
     },
     {
       "declaration": "ErrorProbConvexity.scaleAdd",
       "kind": "division_operator",
-      "justification": "C2 compares positive SNRs. C4 through C6 use SNRs at least 1. Hence √s > 0 throughout the channel claims, so division preserves the intended noise scale."
+      "justification": "Real division z i / Real.sqrt s is benign in all compared theorems because ErrorProbConvexity.serOf_antitoneOn_Ioi restricts to Set.Ioi 0 and the other theorems restrict to s ≥ 1 > 0. As a non-blocking test-quality note, eight definition checks in ErrorProbConvexity/Sanity.lean evaluate ErrorProbConvexity.Sanity.antipodalCode at s = 0 using z / 0 = 0, while ErrorProbConvexity.Sanity.sanity_pos_scaleAdd_one and the existential checks test s = 1 and s = 16 / 9."
     },
     {
       "declaration": "ErrorProbConvexity.scaleAdd",
       "kind": "junk_value_api",
-      "justification": "Real.sqrt receives s > 0 on (0,∞) and on [1,∞). The s = 0 sanity examples use the totalized boundary only and give no channel assertion there."
+      "justification": "Real.sqrt s is evaluated strictly on s > 0 in ErrorProbConvexity.serOf_antitoneOn_Ioi and on s ≥ 1 in ErrorProbConvexity.spherical_capacity_code_exists, ErrorProbConvexity.refutation_avg_ser_and_ber_convexity, and ErrorProbConvexity.refutation_max_error_pep_convexity, so the Real.sqrt s = 0 branch for s ≤ 0 is never entered in any compared theorem (the s = 0 tests in ErrorProbConvexity/Sanity.lean are noted as a non-blocking test-quality weakness)."
     },
     {
       "declaration": "ErrorProbConvexity.serOf",
       "kind": "junk_value_api",
-      "justification": "The complement of correct reception is measurable by the finite strict distance comparisons and continuous reception map. Its Gaussian mass is at most one, so .toReal preserves it."
+      "justification": "ENNReal.toReal is applied to a probability measure ErrorProbConvexity.stdGauss N (total mass 1 < ⊤), so it never encounters the ⊤ ↦ 0 fallback."
     },
     {
       "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
       "kind": "division_operator",
-      "justification": "The half dimension, exponent 7/8 and exponential bound use real quotients by 2, 8 and 32 respectively. All three divisors are positive and the exponent is fractional."
+      "justification": "Real divisions (L : ℝ) / 2, (7 : ℝ) / 8, and -Real.sqrt (L : ℝ) / 32 all have constant strictly positive denominators 2, 8, and 32."
     },
     {
       "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
       "kind": "junk_value_api",
-      "justification": "L is natural, so √(↑L) has a nonnegative real argument, including at L = 0. The fractional power also has nonnegative base and positive exponent."
+      "justification": "Real.sqrt is applied to (L : ℝ) for L : ℕ, which is always nonnegative."
     },
     {
       "declaration": "ErrorProbConvexity.spherical_capacity_code_exists",
       "kind": "nat_truncating_sub",
-      "justification": "The operands of subtraction are real before Nat.floor. For L ≥ 256, L^(1/8) ≥ 2 implies L/2 ≥ L^(7/8). Raising the existential threshold to max L₀ 256 makes natural and ordinary floors agree everywhere required."
+      "justification": "Static false positive: (L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8) uses real subtraction, not truncated natural subtraction; furthermore Nat.floor agrees with mathematical floor for all L > 256 (and the proof supplies L₀ = 2 ^ 40)."
     }
   ],
   "domain_model_checks": [
     {
-      "decl": "ErrorProbConvexity.stdGauss",
+      "decl": "ErrorProbConvexity.energyOneError",
       "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (1)–(2), unit variance",
+      "canonical_reference": "Defined by this work in its normalization setup to reparameterize error-rate curves between per-use SNR s and the unit-average-energy SNR γ = N s of Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Measure.pi gives independent N(0,1) real coordinates. Noise variance is adjusted in scaleAdd. The empty product has mass one."
-    },
-    {
-      "decl": "ErrorProbConvexity.normSq",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, Euclidean norm and energy normalization before (3)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The sum of all real coordinate squares is xᵀx, with no averaging over dimensions."
-    },
-    {
-      "decl": "ErrorProbConvexity.dot",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, real inner product underlying (6)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The finite sum of coordinate products is xᵀy. This helper is shared by Challenge and Defs and is absent from the compared type dependencies."
-    },
-    {
-      "decl": "ErrorProbConvexity.distSq",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, minimum distance decoder and (6)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real squared distance orders codewords exactly as Euclidean distance, including ties."
-    },
-    {
-      "decl": "ErrorProbConvexity.scaleAdd",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (1)–(2) and the normalization before (3)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "At positive per-use SNR, x + Z/√s has covariance I/s conditional on x. Dividing the observation by √N gives variance 1/(Ns) for N > 0. The totalized s ≤ 0 branch has no channel interpretation here."
-    },
-    {
-      "decl": "ErrorProbConvexity.EqualEnergyCode",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, normalization before (3), and Sec. IV, Conjecture 1",
-      "restrictions": [
-        "All distinct codewords have squared norm N, stronger than an average energy constraint."
-      ],
-      "stated_in": [
-        "definition",
-        "theorem"
-      ],
-      "fidelity": "qualified",
-      "notes": "The constructor requires an injective map and actual energy equality at every index. Scaling by 1/√N gives unit energy for every word. This subclass suffices for a counterexample to a universal claim."
-    },
-    {
-      "decl": "ErrorProbConvexity.mlVoronoi",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (5)–(6)",
-      "restrictions": [
-        "Strict minimum distance over the equal-energy code, with tied minima excluded."
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Translation by the sent word gives the noise-coordinate region. Injectivity makes each pairwise bisector a proper hyperplane. mlVoronoi_ties_null removes all omitted ties at s > 0."
-    },
-    {
-      "decl": "ErrorProbConvexity.pep",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (7)–(8), and Sec. IV, Conjecture 1",
-      "restrictions": [
-        "ML decoding on EqualEnergyCode."
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "The destination must win against every other word. The diagonal extends the transition matrix by correct reception. C6 requires distinct indices and C5 weights diagonal entries by zero."
+      "notes": "ErrorProbConvexity.energyOneError takes N : ℕ, f : ℝ → ℝ, and γ : ℝ with no hypothesis on N and returns f (γ / (N : ℝ)). Because N = 0 is allowed by the definition, Lean's real division yields γ / 0 = 0 and ErrorProbConvexity.energyOneError 0 f γ = f 0; ErrorProbConvexity.convexOn_snr_rescaling_iff explicitly assumes 0 < N."
     },
     {
       "decl": "ErrorProbConvexity.serOf",
       "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (3), (5) and (8)",
-      "restrictions": [
-        "Conditional error for strict ML decoding on EqualEnergyCode."
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Complementing the sent cell counts ties as errors. At s > 0 their mass is zero and serOf_eq_sum_pep recovers the off-diagonal sum."
-    },
-    {
-      "decl": "ErrorProbConvexity.avgSER",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (4)",
-      "restrictions": [
-        "Uniform message prior."
-      ],
-      "stated_in": [
-        "definition",
-        "project.description"
-      ],
-      "fidelity": "qualified",
-      "notes": "The arithmetic mean of conditional errors is the prior-weighted SER for probability 1/M per word. C5 has positive cardinality."
-    },
-    {
-      "decl": "ErrorProbConvexity.hammingDist",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (9), Hamming weight hᵢⱼ",
+      "canonical_reference": "Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9) (conditional symbol error probability per codeword); stated in the error-rate setup of this work.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Cardinality of the set of unequal Boolean coordinates counts bit errors once per position and vanishes on the diagonal."
+      "notes": "ErrorProbConvexity.serOf takes N M : ℕ, C : ErrorProbConvexity.EqualEnergyCode N M, i : Fin M, and s : ℝ with no hypothesis on s, returning ((ErrorProbConvexity.stdGauss N) {z | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∉ ErrorProbConvexity.mlVoronoi C i}).toReal. Because ErrorProbConvexity.stdGauss N is a probability measure, ENNReal.toReal never receives ⊤. The definition allows s ≤ 0 (where ErrorProbConvexity.scaleAdd reduces to C.codeword i under Lean's non-positive SNR convention); ErrorProbConvexity.serOf_antitoneOn_Ioi assumes s ∈ Set.Ioi 0, and ErrorProbConvexity.spherical_capacity_code_exists, ErrorProbConvexity.refutation_avg_ser_and_ber_convexity, and ErrorProbConvexity.refutation_max_error_pep_convexity assume 1 ≤ s."
+    },
+    {
+      "decl": "ErrorProbConvexity.EqualEnergyCode",
+      "discipline": "info-coding",
+      "canonical_reference": "C. E. Shannon, \"Probability of Error for Optimal Codes in a Gaussian Channel\", Bell System Technical Journal 38(3):611–656 (1959), Section I (equal-energy spherical block codes); Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9); stated in the normalization setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.EqualEnergyCode is a structure indexed by N M : ℕ with no hypothesis on N or M, bundling codeword : Fin M → (Fin N → ℝ), injective : Function.Injective codeword, and energy : ∀ i : Fin M, ErrorProbConvexity.normSq (codeword i) = (N : ℝ). The fields allow M = 0 (vacuously satisfied) and N = 0 with M ≤ 1; ErrorProbConvexity.refutation_avg_ser_and_ber_convexity and ErrorProbConvexity.refutation_max_error_pep_convexity construct sequences with 0 < N n and M = 2 ^ (B n) ≥ 2."
+    },
+    {
+      "decl": "ErrorProbConvexity.normSq",
+      "discipline": "info-coding",
+      "canonical_reference": "Walter Rudin, \"Principles of Mathematical Analysis\", 3rd ed., McGraw-Hill (1976), Chapter 1, Definition 1.36 (Euclidean inner product and norm in R^k); stated in the normalization setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.normSq takes N : ℕ and x : Fin N → ℝ with no hypothesis on N and returns ∑ i : Fin N, (x i) ^ 2, which evaluates to 0 when N = 0."
+    },
+    {
+      "decl": "ErrorProbConvexity.scaleAdd",
+      "discipline": "info-coding",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, \"Elements of Information Theory\", 2nd ed., Wiley (2006), Chapter 9, Section 9.1 (discrete-time AWGN channel); Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9); stated in the normalization setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.scaleAdd takes N : ℕ, x z : Fin N → ℝ, and s : ℝ with no hypothesis on N or s, returning fun i => x i + z i / Real.sqrt s. Because s ≤ 0 is allowed by the definition, Lean evaluates Real.sqrt s = 0 and z i / 0 = 0 so ErrorProbConvexity.scaleAdd x z s = x for s ≤ 0; ErrorProbConvexity.serOf_antitoneOn_Ioi restricts s to Set.Ioi 0, while ErrorProbConvexity.spherical_capacity_code_exists, ErrorProbConvexity.refutation_avg_ser_and_ber_convexity, and ErrorProbConvexity.refutation_max_error_pep_convexity restrict to 1 ≤ s."
+    },
+    {
+      "decl": "ErrorProbConvexity.mlVoronoi",
+      "discipline": "info-coding",
+      "canonical_reference": "John G. Proakis and Masoud Salehi, \"Digital Communications\", 5th ed., McGraw-Hill (2008), Chapter 4, Section 4.2 (maximum-likelihood Voronoi decision regions in AWGN); Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9); stated in the decoding setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.mlVoronoi takes N M : ℕ, C : ErrorProbConvexity.EqualEnergyCode N M, and j : Fin M with no extra hypothesis on N or M, and defines {y : Fin N → ℝ | ∀ k : Fin M, k ≠ j → ErrorProbConvexity.distSq y (C.codeword j) < ErrorProbConvexity.distSq y (C.codeword k)}. Because the inequality is strict, any y with ErrorProbConvexity.distSq y (C.codeword j) = ErrorProbConvexity.distSq y (C.codeword k) for some k ≠ j does not lie in ErrorProbConvexity.mlVoronoi C j; when M = 1, the universal condition is vacuous and the set equals Set.univ."
+    },
+    {
+      "decl": "ErrorProbConvexity.distSq",
+      "discipline": "info-coding",
+      "canonical_reference": "Walter Rudin, \"Principles of Mathematical Analysis\", 3rd ed., McGraw-Hill (1976), Chapter 1, Definition 1.36 (Euclidean distance in R^k); stated in the decoding setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.distSq takes N : ℕ and x y : Fin N → ℝ with no hypothesis on N and returns ∑ i : Fin N, (x i - y i) ^ 2 using real subtraction, evaluating to 0 when N = 0."
+    },
+    {
+      "decl": "ErrorProbConvexity.stdGauss",
+      "discipline": "info-coding",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, \"Elements of Information Theory\", 2nd ed., Wiley (2006), Chapter 9, Section 9.1 (Gaussian channel noise); Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9); stated in the channel-model setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.stdGauss takes N : ℕ with no hypothesis on N and returns the product probability measure MeasureTheory.Measure.pi (fun _ : Fin N => ProbabilityTheory.gaussianReal 0 1) on Fin N → ℝ, including the unique probability measure on Fin 0 → ℝ when N = 0."
     },
     {
       "decl": "ErrorProbConvexity.avgBER",
       "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, (9), and Sec. IV, Conjecture 1",
-      "restrictions": [
-        "Uniform messages with a bijection onto all B-bit binary strings."
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "For M = 2^B, B = log₂ M. The sum over all ordered transitions divided by MB gives the expected fraction of wrong bits. C5 excludes B = 0."
-    },
-    {
-      "decl": "ErrorProbConvexity.energyOneError",
-      "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, SNR normalization before (3), and Sec. IV, Conjecture 1",
+      "canonical_reference": "Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9) (average bit error rate under uniform messages and binary labeling); stated in the binary-labeling setup of this work.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For positive block dimension, γ = Ns converts variance 1/s to 1/γ after energy normalization. Precomposition by γ ↦ γ/N maps the closed rays bijectively."
+      "notes": "ErrorProbConvexity.avgBER takes N M B : ℕ, C : ErrorProbConvexity.EqualEnergyCode N M, label : Fin M ≃ (Fin B → Bool), and s : ℝ with no positivity hypothesis on N, M, B, or s, returning (1 / ((M : ℝ) * (B : ℝ))) * ∑ i : Fin M, ∑ j : Fin M, (ErrorProbConvexity.hammingDist (label i) (label j) : ℝ) * ErrorProbConvexity.pep C i j s. When B = 0 (which is allowed by the definition), Lean's real division by 0 makes the prefactor 0; when s ≤ 0, ErrorProbConvexity.pep uses Lean's non-positive SNR convention. ErrorProbConvexity.refutation_avg_ser_and_ber_convexity proves ∀ n, 0 < B n and evaluates on Set.Ici 1."
+    },
+    {
+      "decl": "ErrorProbConvexity.pep",
+      "discipline": "info-coding",
+      "canonical_reference": "Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eq. (7) (decoded-pair pairwise error probability under full-constellation ML decoding); stated in the pairwise-error setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.pep takes N M : ℕ, C : ErrorProbConvexity.EqualEnergyCode N M, i j : Fin M, and s : ℝ with no hypothesis on s, returning ((ErrorProbConvexity.stdGauss N) {z | ErrorProbConvexity.scaleAdd (C.codeword i) z s ∈ ErrorProbConvexity.mlVoronoi C j}).toReal. Because ErrorProbConvexity.stdGauss N is a probability measure, ENNReal.toReal never receives ⊤. The definition allows s ≤ 0 (where ErrorProbConvexity.scaleAdd reduces to C.codeword i under Lean's non-positive SNR convention); ErrorProbConvexity.refutation_max_error_pep_convexity evaluates ErrorProbConvexity.pep on Set.Ici 1, including 1 and 16 / 9."
+    },
+    {
+      "decl": "ErrorProbConvexity.hammingDist",
+      "discipline": "info-coding",
+      "canonical_reference": "R. W. Hamming, \"Error Detecting and Error Correcting Codes\", Bell System Technical Journal 29(2):147–160 (1950), Section 4 (Hamming distance between binary strings); stated in the binary-labeling setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.hammingDist takes B : ℕ and a b : Fin B → Bool with no hypothesis on B and returns (Finset.univ.filter (fun t : Fin B => a t ≠ b t)).card as a natural number, which is 0 when B = 0."
+    },
+    {
+      "decl": "ErrorProbConvexity.avgSER",
+      "discipline": "info-coding",
+      "canonical_reference": "Sergey Loyka, Victoria Kostina, and Francois Gagnon, \"On Convexity of Error Rates in Digital Communications\", arXiv:1304.8102v1, eqs. (3)–(9) (average symbol error rate under uniform messages); stated in the error-rate setup of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "ErrorProbConvexity.avgSER takes N M : ℕ, C : ErrorProbConvexity.EqualEnergyCode N M, and s : ℝ with no hypothesis on M or s, returning (1 / (M : ℝ)) * ∑ i : Fin M, ErrorProbConvexity.serOf C i s. When M = 0, Lean's real division gives 1 / 0 = 0 and the empty sum is 0; when s ≤ 0, ErrorProbConvexity.serOf inherits Lean's non-positive SNR convention. ErrorProbConvexity.refutation_avg_ser_and_ber_convexity constructs M = 2 ^ (B n) with 0 < B n and evaluates on Set.Ici 1."
     },
     {
       "decl": "ErrorProbConvexity.awgnCapacity",
       "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. IV, Conjecture 1, standard real AWGN capacity per use",
+      "canonical_reference": "C. E. Shannon, \"A Mathematical Theory of Communication\", Bell System Technical Journal 27(4):623–656 (1948), Section 25, and Thomas M. Cover and Joy A. Thomas, \"Elements of Information Theory\", 2nd ed., Wiley (2006), Chapter 9, Theorem 9.1.1 (real AWGN channel capacity); stated in the channel-model setup of this work.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The real scalar Gaussian formula is ln(1+s)/(2 ln 2) bits per use. Only s = 1 is used, giving 1/2. The formula specifies the benchmark without asserting a channel coding converse."
+      "notes": "ErrorProbConvexity.awgnCapacity takes s : ℝ with no hypothesis on s and returns (1 / 2 : ℝ) * Real.log (1 + s) / Real.log 2. When 1 + s ≤ 0, Lean's total Real.log returns 0 at 0 and Real.log (-(1 + s)) on negative inputs; ErrorProbConvexity.refutation_avg_ser_and_ber_convexity and ErrorProbConvexity.refutation_max_error_pep_convexity evaluate ErrorProbConvexity.awgnCapacity at 1, where 1 + 1 = 2 > 0."
     },
     {
       "decl": "ErrorProbConvexity.codeRate",
       "discipline": "info-coding",
-      "canonical_reference": "S. Loyka, V. Kostina and F. Gagnon, On Convexity of Error Rates in Digital Communications, arXiv:1304.8102v1, IEEE Trans. Inf. Theory 59(10), 6501–6516 (2013), Sec. II, block constellation following (9), and Sec. IV, Conjecture 1, standard block rate",
+      "canonical_reference": "C. E. Shannon, \"A Mathematical Theory of Communication\", Bell System Technical Journal 27(3):379–423 (1948), Section 11, and Thomas M. Cover and Joy A. Thomas, \"Elements of Information Theory\", 2nd ed., Wiley (2006), Chapter 7, Section 7.5 (block code rate log_2(M)/N); stated in the channel-model setup of this work.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For positive N and M the quotient ln M/(N ln 2) is bits per real coordinate. In both constructions M = 2^B gives B/N."
+      "notes": "ErrorProbConvexity.codeRate takes N M : ℕ with no hypothesis on N or M and returns Real.log (M : ℝ) / ((N : ℝ) * Real.log 2). When N = 0, Lean's real division by 0 evaluates the quotient to 0, and when M = 0, Lean's Real.log 0 = 0 also gives 0; ErrorProbConvexity.refutation_avg_ser_and_ber_convexity and ErrorProbConvexity.refutation_max_error_pep_convexity prove ∀ n, 0 < N n and apply ErrorProbConvexity.codeRate to M = 2 ^ (B n)."
     }
-  ],
-  "shipped_source_files": 9
+  ]
 }

@@ -3,14 +3,6 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "fdcc82141bc795c9d9128be293371c5589cf4dc48d46cd1c21429ad7dea49223",
-      "source_lines": 99,
-      "reader_sha256": "e81d839df97274ad2afe5683221167718bb2d936357effe644346fa546585d34",
-      "reader_lines": 109,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "CITATION.cff",
       "source_sha256": "10caf5c70b1413bb7bcfca2739c4aebc86f650ecf1498a0d1a828848dca5f4b5",
       "source_lines": 10,
@@ -19,52 +11,27 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "ErrorProbConvexity/Sanity.lean",
-      "source_sha256": "e0c36ddeafea103223972d1d77bf0908387bbf55dcaa2f1e5aa13e5eda79001f",
-      "source_lines": 372,
-      "reader_sha256": "e0c36ddeafea103223972d1d77bf0908387bbf55dcaa2f1e5aa13e5eda79001f",
-      "reader_lines": 372,
+      "path": "ErrorProbConvexity/Construction1.lean",
+      "source_sha256": "b11983a5f43687f26d2d4acb4929937a6e8f42f11358f9cf51d2235b28755e5a",
+      "source_lines": 2553,
+      "reader_sha256": "b11983a5f43687f26d2d4acb4929937a6e8f42f11358f9cf51d2235b28755e5a",
+      "reader_lines": 2553,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "6b2080f497c597c51a9f797bcafee8e38e1be31b32b16b4e702662d340d9731e",
-      "dossier_code_sha256": "d039e71584d155f9572b1eebf832a2564c88660ea8877529c6df32896cfe8d09",
+      "dossier_sha256": "c4d9518c399c3781d9c290c712af101fb5a18c96f12c95953c07f5778f35b65e",
+      "dossier_code_sha256": "42079b0735881fce843d3bc18e1bba5b4ac44b9d139a0b5b1cb52b486f5ffd75",
       "dossier_doc_slots": [
         [
-          7,
+          14,
           false,
           "mod_doc"
         ],
         [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
+          22,
           false,
           "mod_doc"
         ],
         [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
+          22,
           false,
           "decl_doc"
         ],
@@ -74,52 +41,343 @@
           "decl_doc"
         ],
         [
-          50,
+          161,
           false,
           "mod_doc"
         ],
         [
-          79,
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
           false,
           "mod_doc"
         ],
         [
-          79,
+          352,
           false,
           "decl_doc"
         ],
         [
-          89,
+          359,
           false,
           "decl_doc"
         ],
         [
-          102,
+          507,
           false,
           "decl_doc"
         ],
         [
-          118,
+          515,
           false,
           "decl_doc"
         ],
         [
-          128,
+          531,
           false,
           "decl_doc"
         ],
         [
-          133,
+          611,
           false,
           "decl_doc"
         ],
         [
-          136,
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "decl_doc"
+        ],
+        [
+          1079,
+          false,
+          "decl_doc"
+        ],
+        [
+          1082,
+          false,
+          "decl_doc"
+        ],
+        [
+          1084,
+          false,
+          "decl_doc"
+        ],
+        [
+          1477,
           false,
           "mod_doc"
         ],
         [
-          136,
+          1744,
+          false,
+          "mod_doc"
+        ],
+        [
+          1745,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ErrorProbConvexity/Construction2.lean",
+      "source_sha256": "afa03d53a910763b5bd33968f34e1116888f7f26e2ca39a9bbf3cda617d7f0dc",
+      "source_lines": 1447,
+      "reader_sha256": "afa03d53a910763b5bd33968f34e1116888f7f26e2ca39a9bbf3cda617d7f0dc",
+      "reader_lines": 1447,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c7b7f218c9b1d29f4091b7a403a8141e7841f7769d0b7b30a40359e39b4e6df8",
+      "dossier_code_sha256": "e948c6d750659ab3cc4588709d1e615530589e9f3bfa02df73562e3ef12fea24",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "mod_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "mod_doc"
+        ],
+        [
+          583,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ErrorProbConvexity/Defs.lean",
+      "source_sha256": "1d24a4be0b112dd65d8ae9547790160602231a27ff90b9ba358be710d91d555a",
+      "source_lines": 110,
+      "reader_sha256": "1d24a4be0b112dd65d8ae9547790160602231a27ff90b9ba358be710d91d555a",
+      "reader_lines": 110,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c63f23de9d261f58f011a1c6dc875b064af44cc361646529ad6c3bdeaf8e2522",
+      "dossier_code_sha256": "4613433d9a092399b68d9658293124f6271093a1439fcbf3abbecb4af737922e",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ErrorProbConvexity/SphericalCode.lean",
+      "source_sha256": "7797e82a2eb73f55953db371892d2c601512a1b38fffe6274e6d0e88c8c072df",
+      "source_lines": 1227,
+      "reader_sha256": "7797e82a2eb73f55953db371892d2c601512a1b38fffe6274e6d0e88c8c072df",
+      "reader_lines": 1227,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5df54e1afb1a7c60a9893aac0b15239ab07d69a79af59c11fc34ed4f1159e666",
+      "dossier_code_sha256": "932725661e8b7b792aff08fe884ccb8a41a1e280ad8d6592f4b3a616466a3da3",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          545,
+          false,
+          "mod_doc"
+        ],
+        [
+          739,
+          false,
+          "mod_doc"
+        ],
+        [
+          739,
           false,
           "decl_doc"
         ]
@@ -127,35 +385,35 @@
     },
     {
       "path": "ErrorProbConvexity/fidelity.json",
-      "source_sha256": "824997aed8aff9eb07fba74262a3504095d5fc1a572d96f1f1e9aa8a36be5991",
-      "source_lines": 341,
-      "reader_sha256": "f92b23d5b5b120701441c2298ad24e17c5c766061416fdf737d5eaa3fbd6b725",
-      "reader_lines": 329,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "193410f6734ddf87ecab1c3436c2b8b4ec50d67b146399938b2c1e0fd76c115b",
+      "source_lines": 317,
+      "reader_sha256": "b7458699a37d9981f510f4d9a148c503c9adfff96ba4b6ced89a4f54ff6b282b",
+      "reader_lines": 294,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "ErrorProbConvexity/receipt.json",
-      "source_sha256": "506d7f7e4231409a99a84d0df5c7868d367961e976b9e5730080b55688fb8981",
-      "source_lines": 2438,
-      "reader_sha256": "0d130b71b5f76e1c121a5c7eb9ffab6c51074f6526865a01066acdf4b0c2b879",
-      "reader_lines": 2222,
+      "source_sha256": "e39d1342e2fb5545e7df4d99ee1b4f971129394b6bb1edc237d9c35804487380",
+      "source_lines": 2430,
+      "reader_sha256": "f70cf896e262d81b6d921ddfcf6990177390dc32686fc1e0eb7e787e15de0594",
+      "reader_lines": 2192,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "3b99d57ae521d9188356b0ac6d74817c04ba2a1eb282ec5149f90e4a9c60a99e",
-      "source_lines": 139,
-      "reader_sha256": "59f234ace230fd22326ed48d9d04d6547d903f7ff90bd15010c2b4de93163ac2",
-      "reader_lines": 141,
+      "source_sha256": "9db85214d8b8968003d0f4f387bf320736ca733a894ec026ee2e15b11fb2ddff",
+      "source_lines": 142,
+      "reader_sha256": "e2757f3bc9f351bdd613c14e632c92d332baccdf98d671388af2b0d5e0151471",
+      "reader_lines": 144,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5115780855214248341c4105cb461c26f8f5034f299bac0e2cc4060d7e830663",
+      "source_sha256": "28d254cad18888b772e3886154e44c4b3ddecf11e485f0fd7462205f51e6b2e7",
       "source_lines": 174,
-      "reader_sha256": "16e6ccb326b777b67ab0a9589927b45fd90b4c8e7f5ab1a7eefe86a1b24eecb7",
+      "reader_sha256": "19f3c4c8b13731a67b0a6f80aacac67ca90a72b068ba648048e8c543036403de",
       "reader_lines": 174,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
     {
       "path": "lake-manifest.json",

@@ -19,15 +19,17 @@ with zero `sorry` outside `Challenge.lean`, zero `native_decide`, and standard
 Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
 
 1. `ErrorProbConvexity.convexOn_snr_rescaling_iff`: Positive linear rescaling
-   `γ = N s` preserves convexity between `[N, ∞)` and `[1, ∞)` for every `N > 0`.
+   `γ = N s` preserves convexity between `[N, ∞)` and `[1, ∞)` for every
+   natural number `N > 0`.
 2. `ErrorProbConvexity.serOf_antitoneOn_Ioi`: Radial nesting of strict ML
    Voronoi regions makes every individual symbol error probability `serOf C i`
    non-increasing on `(0, ∞)`.
 3. `ErrorProbConvexity.antitoneOn_of_convexOn_bddAbove`: Every bounded-above
    convex function on `[a, ∞)` is non-increasing on `[a, ∞)`.
 4. `ErrorProbConvexity.spherical_capacity_code_exists`: Non-axiomatic random
-   coding + expurgation proof of existence of capacity-achieving equal-energy
-   spherical codes in `ℝ^L` (`2^k` codewords, `k = ⌊L/2 - L^{7/8}⌋`) with
+   coding + expurgation proof that for all sufficiently large dimensions `L`
+   (`∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L`), there exists a capacity-achieving equal-energy
+   spherical code in `ℝ^L` (`2^k` codewords, `k = ⌊L/2 - L^{7/8}⌋`) with
    maximal symbol error at most `exp(-√L / 32)` uniformly for all `s ≥ 1`.
 5. `ErrorProbConvexity.refutation_avg_ser_and_ber_convexity`: Construction 1 —
    existence of a sequence of binary-labeled equal-energy codes (`2^(B n)`
@@ -61,7 +63,8 @@ Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
 ## Layout
 
 - `ErrorProbConvexity/Defs.lean`: Core channel, code, Voronoi, PEP/SER/BER,
-  rescaling, and capacity definitions (byte-identical to `Challenge.lean`).
+  rescaling, and capacity definitions (the 14 definitions used in the compared
+  statements are byte-identical to `Challenge.lean`; `dot` is a proof helper).
 - `ErrorProbConvexity/GaussianTools.lean`: Convexity/nesting lemmas, Mills-ratio
   upper and lower tail bounds, 1D Gaussian projection law, tie-hyperplane
   nullity, universal ML union bound, chi-squared MGF/tail, Householder
@@ -78,11 +81,11 @@ Lean 4 axioms `propext`, `Classical.choice`, `Quot.sound` only):
 - `ErrorProbConvexity/Verify.lean`: `#print axioms` audit for 138 explicitly
   listed public theorems and lemmas (6 compared, 132 supporting; excluding
   `Sanity.lean` and unqueried internal helpers).
-- `ErrorProbConvexity/Sanity.lean`: 42 public sanity theorems (2
+- `ErrorProbConvexity/Sanity.lean`: 40 public sanity theorems (2
   hypothesis-satisfiability witnesses and 1 binder-inhabitation witness for the
   3 parametrized lemmas, 3 existential conclusion-instantiation checks for the
   3 closed existential theorems marked inapplicable for binder-witness coverage
-  in `receipt.json`, 16 affirmative evaluations, 14 negative definition tests,
+  in `receipt.json`, 15 affirmative evaluations, 13 negative definition tests,
   3 hypothesis-removal counterexamples, and 3 model checks (tie exclusion,
   one-word code rate, and zero-energy rejection)).
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: Palomar submission files.

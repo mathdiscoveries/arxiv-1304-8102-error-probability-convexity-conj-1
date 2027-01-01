@@ -25,9 +25,10 @@ Non-axiomatic pure-kernel proof of `spherical_capacity_code_exists`:
 for all `L ≥ 2^40` and `k = ⌊L / 2 - L^{7/8}⌋`, sampling `2^{k+1}` i.i.d. isotropic
 Gaussian vectors in `ℝ^L`, projecting deterministically to the sphere of squared
 radius `L`, applying the Gaussian/chi-squared good-noise bounds together with the
-spherical-cap tail bound `stdGauss_spherical_cap_bound`, and expurgating the worse
-half yields an `EqualEnergyCode L (2^k)` with maximal symbol error probability at
-most `exp(-√L / 32)` uniformly for all `s ≥ 1`.
+spherical-cap tail bound `stdGauss_spherical_cap_bound`, choosing a realization whose
+mean error at `s = 1` is at most `exp(-√L / 32) / 2`, and keeping `2^k` indices whose
+error there is at most `exp(-√L / 32)` yields an `EqualEnergyCode L (2^k)` with maximal
+symbol error probability at most `exp(-√L / 32)` uniformly for all `s ≥ 1`.
 -/
 
 @[expose] public section
@@ -802,9 +803,9 @@ lemma spherical_error_budget {L : ℕ} (hL : 2 ^ 40 ≤ L) :
 
 /-! ## Compared Theorem 4: Existence of Capacity-Achieving Spherical Codes -/
 
-/-- Existence of capacity-achieving equal-energy spherical codes in `ℝ^L` with
-`2^k` codewords (`k = ⌊L/2 - L^{7/8}⌋`) and maximal symbol error at most
-`exp(-√L / 32)` uniformly for all `s ≥ 1`. -/
+/-- Existence, for all sufficiently large `L`, of capacity-achieving equal-energy
+spherical codes in `ℝ^L` with `2^k` codewords (`k = ⌊L/2 - L^{7/8}⌋`) and maximal
+symbol error at most `exp(-√L / 32)` uniformly for all `s ≥ 1`. -/
 theorem spherical_capacity_code_exists :
     ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
       let k := Nat.floor ((L : ℝ) / 2 - (L : ℝ) ^ ((7 : ℝ) / 8))
@@ -1091,7 +1092,8 @@ theorem spherical_capacity_code_exists :
       ENNReal.lt_add_right hc_ne_top hdelta_pos.ne'
     exact absurd (le_trans hlow hsum_int) (not_le_of_gt hstrict)
   obtain ⟨G₀, hG₀⟩ := hexists_G₀
-  -- Step 3: Expurgate the worse half of `rawCode G₀` to get `2^k` codewords with max error ≤ `2 eps`.
+  -- Step 3: Retain the first `2^k` indices of `goodSet`, in index order. Each of them has
+  -- error at most `2 eps` in `rawCode G₀`.
   let X₀ := rawCode L M₂ hL0 G₀
   let goodSet : Finset (Fin M₂) :=
     Finset.univ.filter (fun a : Fin M₂ => rawErrProb X₀ a ≤ ENNReal.ofReal (2 * eps))

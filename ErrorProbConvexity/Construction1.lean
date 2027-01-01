@@ -74,7 +74,8 @@ lemma gaussTail_mul_uParam_le {m : ℕ} (hm : 1 ≤ m) {c : ℝ} (hc : 0 ≤ c) 
       ≤ Real.exp (-(c * uParam m) ^ 2 / 2) := gaussTail_le_exp (mul_nonneg hc hu_nn)
     _ = (m : ℝ) ^ (-c ^ 2) := exp_neg_sq_uParam_div_two hm c
 
-/-- For any `0 < c < 1`, `(m - 1) * Q(c * √(2 log m)) / log m → ∞` as `m → ∞` along `ℝ`. -/
+/-- For any `0 < c < 1` and any sequence of natural numbers `m = m(n)` whose real values
+tend to infinity, `(m - 1) * Q(c * √(2 log m)) / log m → ∞` as `n → ∞`. -/
 lemma tendsto_sub_one_mul_gaussTail_uParam {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
     {seq : ℕ → ℕ} (hseq : Tendsto (fun n => (seq n : ℝ)) atTop atTop) :
     Tendsto (fun n => (((seq n : ℝ) - 1) * gaussTail (c * uParam (seq n))) /
@@ -411,9 +412,10 @@ lemma finProdFinEquiv_zero_val {m : ℕ} (hm : 0 < m) (b : Fin m) :
     (finProdFinEquiv (⟨0, hm⟩, b)).1 = b.1 := by
   simp [finProdFinEquiv]
 
-/-- Exact coordinate characterization of Group-A pairwise comparison:
-when `(0, b₁)` is transmitted, `(0, c)` beats `(0, b₂)` iff `z_c` exceeds the
-corresponding threshold (`z_{b₂}` if `c ≠ b₁`, or `z_{b₁} + (√s / 2) u` if `c = b₁`). -/
+/-- Exact coordinate characterization of Group-A pairwise comparison, for `r ≥ 6`, `s > 0`
+and `c ≠ b₂`: when `(0, b₁)` is transmitted, put `S(t) = z_t + (√s / 2) u` if `t = b₁` and
+`S(t) = z_t` otherwise, with `u = √(2 log 2^r)`. The received point is strictly closer to
+`(0, b₂)` than to `(0, c)` iff `S(b₂) > S(c)`. -/
 lemma distSq_auxWord1_AA_lt_iff {r : ℕ} (hr : 6 ≤ r) (b₁ b₂ c : Fin (2 ^ r))
     (hc : c ≠ b₂) (z : Fin (2 ^ r * 2 ^ r + 1) → ℝ) {s : ℝ} (hs : 0 < s) :
     distSq (scaleAdd (auxWord1 r (finProdFinEquiv (⟨0, pow_pos (by norm_num) r⟩, b₁))) z s)
