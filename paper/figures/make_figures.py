@@ -25,8 +25,8 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Import exact stdlib quadrature helpers from sibling compute.py so figure
-# curves and manuscript tables match to machine precision.
+# Import numerical stdlib quadrature helpers from sibling compute.py. The calls
+# in this file use coarser meshes than the calls that fill the manuscript tables.
 HERE = Path(__file__).resolve().parent
 DRAFT_DIR = HERE.parent
 if str(DRAFT_DIR) not in sys.path:
